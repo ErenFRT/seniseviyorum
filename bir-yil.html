@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#12101e">
+<title>Bir Yılımız · Bunca şeye rağmen birlikteyiz</title>
+<style>
+:root{--rose:#ffa0bb;--gold:#f3c969;--ink:#f7efff;--muted:#c5b9d6;--sans:system-ui,-apple-system,"Segoe UI",Roboto,Inter,"Noto Sans","DejaVu Sans",sans-serif,"Noto Color Emoji";--serif:Georgia,"Crimson Text",Gelasio,"Times New Roman",serif,"Noto Color Emoji"}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#12101e;overflow:hidden;font-family:var(--sans);color:var(--ink);-webkit-tap-highlight-color:transparent}
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:540px;height:960px;flex:none;overflow:hidden;background:#12101e;transform-origin:center center;border-radius:0}
+.layer{position:absolute;inset:0}
+/* ---------- backgrounds ---------- */
+#bg-romance{background:radial-gradient(ellipse at 50% 10%,#3a2a4f 0,transparent 60%),radial-gradient(ellipse at 50% 110%,#4a1f36 0,transparent 55%),#12101e}
+#bg-chat{background-color:#0b141a;background-image:radial-gradient(circle at 20% 30%,#ffffff07 0 2px,transparent 3px),radial-gradient(circle at 70% 60%,#ffffff06 0 2px,transparent 3px),radial-gradient(circle at 40% 85%,#ff9fbb08 0 3px,transparent 4px);background-size:90px 90px,120px 120px,150px 150px}
+#hearts span{position:absolute;top:0;left:0;color:var(--rose);will-change:transform,opacity;text-shadow:0 0 18px #ff6f9c66}
+/* ---------- chapter ---------- */
+.chapter{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 48px}
+.chapter .kicker{font:600 14px/1 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+.chapter h1{font:400 54px/1.12 var(--serif);margin:22px 0 18px;color:#fff6fb}
+.chapter h1 em{color:var(--rose);font-style:italic}
+.chapter p{font:italic 400 22px/1.5 var(--serif);color:var(--muted);margin:0}
+.chapter .line{width:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:26px auto 0}
+/* ---------- chat ---------- */
+.chat{display:flex;flex-direction:column}
+.chat .head{flex:none;height:76px;background:#1f2c34;display:flex;align-items:center;gap:13px;padding:14px 18px 10px;box-shadow:0 1px 0 #ffffff10}
+.chat .ava{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#ffb3c8,#c94f78);display:flex;align-items:center;justify-content:center;font:600 20px var(--sans);color:#fff}
+.chat .who b{display:block;font:600 19px/1.2 var(--sans);color:#e9edef}
+.chat .who small{font:400 14px/1.3 var(--sans);color:#8696a0}
+.chat .who small.typing{color:#25d366}
+.chat .icons{margin-left:auto;color:#aebac1;font-size:20px;letter-spacing:14px}
+.chat .datepill{flex:none;align-self:center;margin:16px 0 4px;padding:7px 14px;border-radius:9px;background:#182229;color:#a8b5bd;font:500 13.5px/1.2 var(--sans);text-align:center;box-shadow:0 1px 1px #0005}
+.chat .datepill i{display:block;font-style:normal;color:var(--rose);font:italic 15px/1.4 var(--serif);margin-top:3px}
+.chat .list{flex:1;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:8px 14px 190px}
+.wrap{overflow:hidden;flex:none}
+.msg{display:flex;padding:3px 0}
+.msg.E{justify-content:flex-end}
+.bub{position:relative;max-width:82%;padding:7px 10px 6px 11px;border-radius:10px;font:400 17px/1.36 var(--sans);color:#e9edef;box-shadow:0 1px 1px #0006;white-space:pre-wrap;overflow-wrap:break-word}
+.msg.S .bub{background:#202c33;border-top-left-radius:2px}
+.msg.E .bub{background:#005c4b;border-top-right-radius:2px}
+.bub .nm{display:block;font:600 13.5px/1.3 var(--sans);margin-bottom:2px}
+.msg.S .nm{color:#ff8fb1}.msg.E .nm{color:#7fe3c4}
+.bub .tm{float:right;margin:7px 0 -4px 12px;font:400 11.5px/1 var(--sans);color:#ffffff8c}
+.msg.E .tm::after{content:" ✓✓";color:#53bdeb;letter-spacing:-2px}
+.bub .tx{display:inline}
+.typing .bub{padding:13px 16px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#8696a0;margin:0 3px}
+.caption{position:absolute;left:0;right:0;bottom:0;padding:90px 40px 64px;text-align:center;background:linear-gradient(0deg,#0b0a12f5 0,#0b0a12d9 55%,transparent);pointer-events:none}
+.caption p{margin:0;font:italic 400 27px/1.38 var(--serif);color:#fff3f7;text-shadow:0 2px 14px #000}
+.caption p b{font-style:normal;color:var(--gold);font-weight:400}
+/* ---------- stats ---------- */
+.stats{display:flex;flex-direction:column;justify-content:center;padding:0 44px}
+.stats .kicker{font:600 14px/1 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--gold);text-align:center}
+.stats h2{font:400 40px/1.15 var(--serif);text-align:center;margin:16px 0 34px}
+.row{display:flex;align-items:baseline;justify-content:space-between;padding:15px 4px;border-bottom:1px solid #ffffff18}
+.row .n{font:400 44px/1 var(--serif);color:#fff;font-variant-numeric:tabular-nums}
+.row .l{font:500 18px/1.2 var(--sans);color:var(--muted);text-align:right}
+.row.big .n{color:var(--rose)}
+.stats .foot{margin-top:30px;text-align:center;font:italic 22px/1.45 var(--serif);color:#fff3f7}
+/* ---------- final ---------- */
+.final{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 40px}
+.final .dates{margin-bottom:46px}
+.final .d{font:400 21px/1.5 var(--serif);color:var(--muted);margin:8px 0}
+.final .d b{color:var(--gold);font-weight:400}
+.final h1{margin:0;font:400 50px/1.15 var(--serif);color:#fff6fb}
+.final h1 em{display:block;color:var(--rose);font-size:64px;margin-top:6px}
+.final .sig{margin-top:44px;font:italic 23px/1.5 var(--serif);color:#fff3f7}
+.final .sig small{display:block;margin-top:10px;font:600 13px/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-style:normal}
+.final .bigheart{font-size:58px;margin-top:30px;color:#ff6f9c;text-shadow:0 0 34px #ff6f9caa}
+/* ---------- ui ---------- */
+#progress{position:absolute;left:0;bottom:0;height:3px;width:0;background:linear-gradient(90deg,var(--gold),var(--rose));z-index:30}
+#overlay{position:absolute;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 44px;background:radial-gradient(ellipse at 50% 20%,#3a2a4f 0,transparent 60%),#12101ef2}
+#overlay .kicker{font:600 14px/1 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+#overlay h1{font:400 50px/1.12 var(--serif);margin:20px 0 14px}
+#overlay p{font:italic 21px/1.5 var(--serif);color:var(--muted);margin:0 0 34px}
+#overlay button{font:600 19px var(--sans);color:#3a1023;background:linear-gradient(135deg,#ffd0dd,#ffa0bb);border:0;border-radius:999px;padding:17px 34px;box-shadow:0 10px 34px #ff6f9c55;cursor:pointer}
+#overlay small{display:block;margin-top:22px;font:400 14px/1.5 var(--sans);color:#ffffff80}
+#overlay a{color:#ffffff99;font:400 14px var(--sans);margin-top:30px}
+#pause{position:absolute;inset:0;z-index:35;display:none;align-items:center;justify-content:center;background:#0008;font-size:64px;color:#fff}
+#endbar{position:absolute;left:0;right:0;bottom:46px;z-index:36;display:none;justify-content:center;gap:12px}
+#endbar button,#endbar a{font:600 16px var(--sans);text-decoration:none;color:#fff;background:#ffffff1c;border:1px solid #ffffff33;border-radius:999px;padding:12px 20px;cursor:pointer}
+.rendering #overlay,.rendering #progress,.rendering #pause,.rendering #endbar{display:none!important}
+</style>
+</head>
+<body>
+<div id="viewport">
+<div id="stage" aria-live="off">
+  <div class="layer" id="bg-romance"></div>
+  <div class="layer" id="bg-chat" style="opacity:0"></div>
+  <div class="layer" id="hearts" aria-hidden="true"></div>
+  <div class="layer" id="scene"></div>
+  <div id="progress"></div>
+  <div id="pause">❚❚</div>
+  <div id="endbar"><button id="replay" type="button">↺ Baştan izle</button><a href="./">♥ Ana sayfa</a></div>
+  <div id="overlay">
+    <div class="kicker">9 Aralık 2025 · 9 Aralık 2026</div>
+    <h1>Bir Yılımız</h1>
+    <p>Bunca şeye rağmen birlikteyiz.</p>
+    <button id="play" type="button">İzlemeye başla&nbsp; ▶</button>
+    <small>Durdurmak için ekrana dokun.<br>İstersen arkada en sevdiğimiz şarkıyı aç 🎶</small>
+    <a href="./">← Ana sayfa</a>
+  </div>
+</div>
+</div>
+
+<script>
+/* =========================================================
+   Hikâye: gerçek mesajlarımız, zaman sırasıyla.
+   E = Eren, S = Sevilay
+   ========================================================= */
+const STORY = [
+ {type:"chapter", kicker:"Bölüm 1", title:"Bir <em>Merhaba</em>", sub:"Her şey tek bir mesajla başladı…"},
+
+ {type:"chat", date:"9 Aralık 2025", label:"Her şeyin başladığı akşam", msgs:[
+  ["E","19:23","Merhaba nasılsın"],
+  ["S","19:48","Teşekkür ederim iyiyim sen nasılsın"],
+  ["E","20:10","Ben pek anlamam aslinda bu tarz şeylerden yani saçmalarsam kusura bakma"],
+  ["S","20:11","Vallahi böyle şeyleri ben de anlamıyorum sen de kusura bakma saçmalarsam 😂"],
+  ["E","20:11","İki anlamayan bir şekil anlaşicaz o zaman yapicak birşey yok😅"],
+  ["S","20:13","Aynen öyle zamanla anlaşacağız"]],
+  caption:"İki anlamayan…<br>ve gerçekten <b>anlaştık.</b>"},
+
+ {type:"chat", date:"13 Aralık 2025", label:"İlk buluşma", msgs:[
+  ["S","21:50","Bu arada sağ ol teşekkür ederim her şey için güzel bir gün oldu benim için"],
+  ["E","21:53","Bende teşekkür ederim bugün mutluydum seninle fazla konuşamadim ama düzelir o da😅"],
+  ["S","21:54","Bakalım hayırlısı alışırsın sende konuşursun zamanla 😊😂"]],
+  caption:"Az konuştuk.<br>Ama kalbimiz <b>çok şey</b> söyledi."},
+
+ {type:"chat", date:"1 Ocak 2026", label:"İlk yılbaşımız", msgs:[
+  ["E","00:07","Yeni yıldan mucizeler istemiyorum aslında. Seninle sıradan günlerin bile özel olmasını seviyorum… Bu yeni yılda elimi bırakma. İyi ki varsın, iyi ki hayatımdasın 🫣🤍❤️🥰"]],
+  caption:"“Elimi bırakma.”<br>Bırakmadık."},
+
+ {type:"chat", date:"9 Ocak 2026", label:"1. ayımız", msgs:[
+  ["E","01:28","1 ay önce hayatımda yeni bir sayfa açıldı. O sayfada sen varsın. Ve ben bu hikâyeyi seninle yazmayı çok seviyorum.\nİyi ki hayatimdasin, seni seviyorum❤️🥰🤍"],
+  ["S","01:29","Bende yeni bir sayfa açtım o sayfada sen varsın evet seninle yepyeni bir sayfa yeni yıl yaşamak istiyorum 🥰"],
+  ["S","01:31","Bu arada seni seviyorum diyemem şimdi ama bende senden hoşlanıyorum 🥰❤️ ve seni sevmek istiyorum gerçekten seveceğimi de biliyorum 🤍"],
+  ["E","01:31","Ben burdayim bekliyorum seveceğin günleride inşallah yaşayip göreceğiz birlikte"]],
+  caption:"İlk “seni seviyorum”…<br>ve bir <b>“bekliyorum.”</b>"},
+
+ {type:"chat", date:"17 Şubat 2026", label:"Gece 01:01", msgs:[
+  ["E","01:01","İyi geceler prensesim tatli rüyalar Allah rahatlik versin iyi uykular❤️🥰"],
+  ["S","01:01","Tamam hayatım iyi geceler Allah'a emanetsin iyi uykular tatlı rüyalar 🥰"],
+  ["S","01:01","Seni seviyorum ❤️"],
+  ["S","01:02","Sadece söylemek istedim ❤️🤭"],
+  ["E","01:02","Hmm Ben seni daha çok seviyorum bir tanem❤️"]],
+  caption:"Bekleyen kalbe,<br>gece birde gelen <b>cevap.</b>"},
+
+ {type:"chapter", kicker:"Bölüm 2", title:"Bunca <em>şey…</em>", sub:"Her hikâye kolay yazılmaz."},
+
+ {type:"chat", date:"22 Ocak 2026", label:"İlk yanlış anlaşılma", msgs:[
+  ["S","21:43","Kapatalım artık konuyu gerçekten"],
+  ["S","21:47","Bak şimdi ben sana böyle söyledim ama çok ciddi değildim yani sende farkındaysan gülerek konuştum"],
+  ["E","21:48","Ben malim ya o zaman ciddi algiladim 😅"],
+  ["E","21:48","Özür dilerim🤍"],
+  ["S","21:51","Tamam her neyse artık bende özür dilerim"],
+  ["E","21:52","İçimiz rahatladiğina göre sorun yok"]],
+  caption:"İlk kez öğrendik:<br>özür dilemek <b>kaybetmek değil.</b>"},
+
+ {type:"chat", date:"8 Mart 2026", label:"Gece 00:52", msgs:[
+  ["S","00:52","Yok ben konuşmak istemiyorum"],
+  ["S","00:55","Biz ayrılalım mı bitsin herşey"],
+  ["E","00:55","Böyle yatmicamiza dair söz vermiştik"],
+  ["S","00:56","Desem ne olur du hayatım 😂🥰"],
+  ["E","00:56","Kalp krizi geçirdim burda"],
+  ["S","00:57","Şaka şaka korkma şaka yaptım 😂"],
+  ["E","01:02","Bugün sadece Kadınlar Günü olduğu için değil, hayatıma geldiğin için de kutlamak istiyorum seni 💐❤️"]],
+  caption:"Bazı kavgalar<br>sadece <b>Sevilay'ın şakasıydı</b> 😂"},
+
+ {type:"chat", date:"28 Mart 2026", label:"Kırıldığımız gün", msgs:[
+  ["E","22:52","Ama bugün kalbimi kirdin biraz 🥹 ayriliriz en fazla tarzinda konuştun Rabbim ayirmasin."],
+  ["S","23:00","Anlıyorum seni ama sende şunu bil ben bunu sana gerçekten içtenlikle söylemedim seni kırmak istemem… benim bile gözlerim doldu"],
+  ["S","23:03","Özür dilerim seni kırdığım için"],
+  ["E","23:18","Ben olaylari çözerken sadece elimden tutman🥹 güç kaynağim sensin"],
+  ["S","23:19","Her zaman"]],
+  caption:"Kırıldık.<br>Ama <b>elimizi bırakmadık.</b>"},
+
+ {type:"chat", date:"28 Nisan 2026", label:"Güven", msgs:[
+  ["E","01:28","Elimden geldiğince tekrar gönlünüde güveninide kazanirim inşallah 🥹😇"],
+  ["S","03:51","Ben Sana güvenmeyi seçiyorum ama beni yanıltma olur mu"],
+  ["E","07:00","Seni yaniltmicam merak etme güzelim bende seni çok seviyorum gerçekten ve eşim ol istiyorum inşallah yolumuza taşta çiksa omuz omuza gidebilelim 🥰😘"]],
+  caption:"Güven bir seçimdi.<br>İkimiz de <b>birbirimizi seçtik.</b>"},
+
+ {type:"chat", date:"24 Mayıs 2026", label:"Yorulduğumuz zaman", msgs:[
+  ["S","11:52","Pes ediyor gibi görünüyorum pes ediyorum ama pes etmiyorum aslında… iyi ki varsın ve iyi ki sen hayatımdasın 🥹"]],
+  caption:"Yorulduk.<br>Ama <b>pes etmedik.</b>"},
+
+ {type:"chat", date:"14 Temmuz 2026", label:"En zor gün", msgs:[
+  ["S","12:34","Biz nişan falan yapmayalım biz ayrılalım"],
+  ["E","12:35","Vaz geçiyorsun yani"],
+  ["S","12:37","İstiyorum hem de çok istiyorum ben de böyle kendi düğününü Beyazlar içinde gelinliğimle oynamayı dans etmeyi çok isterim hayalim yani"],
+  ["E","12:38","Tamam biz yapalim dugunu gelen gelir gelmeyeni zorlamam"],
+  ["S","12:38","Ciddi mi diyorsun"]],
+  caption:"Ciddiydi.<br>İki ay sonra <b>nişanlandık</b> 💍"},
+
+ {type:"chat", date:"8 Kasım 2026", label:"Gece 02:31", msgs:[
+  ["E","02:31","Biliyorum bugün biraz canını sıktım… ama ne olursa olsun geceyi böyle kapatmak istemiyorum seninle aramızda bi soğukluk olsun istemiyorum… iyi ki varsın seni çok seviyorum güzel uyu olur mu😘🥹"]],
+  caption:"Hiçbir geceyi<br><b>küs kapatmadık.</b>"},
+
+ {type:"chat", date:"12 Kasım 2026", label:"Son kavgamız", msgs:[
+  ["S","11:21","Tamam ben seni kırdım farkındayım özür dilerim 🥹"],
+  ["E","11:24","Bende özür dilerim senden kırdıgım ve sarılamadıgım ıcın 🥹"],
+  ["E","11:31","Ben özür dilerim hatamda var benim işleri birakip yaninda olmam gerekliydi"],
+  ["S","11:32","Bende özür dilerim"],
+  ["E","11:33","🥹seviyorum seni hayatim ❤️😘"],
+  ["S","11:33","Bende seni seviyorum 🥹🥰😘"]],
+  caption:"Her kavganın sonu<br>aynı <b>iki kelimeydi.</b>"},
+
+ {type:"chapter", kicker:"Bölüm 3", title:"…yine de <em>birlikteyiz</em>", sub:"Çünkü biz birbirimizi seçtik."},
+
+ {type:"chat", date:"28 Mart 2026", label:"Seçim", msgs:[
+  ["S","23:21","Ne demek hayatım sen böyle kararlı olacaksan öyle olacaksa hep yanındayım"],
+  ["E","23:25","Çünkü ailemi ben secmedim sevmek doğal olarak geldi hepsinde ama seni ben seçtim sende beni bu bizim tercihimiz oldu"]],
+  caption:"Sen beni,<br>ben seni <b>seçtim.</b>"},
+
+ {type:"chat", date:"30 Mart 2026", label:"Bir teklif", msgs:[
+  ["S","22:47","Aşkım ben seninle yaşamak seninle olmak istiyorum… takalım yüzükleri 🫣🤭🥰😘"]],
+  caption:"Ve o gün,<br>yüzüğün <b>hayali</b> başladı."},
+
+ {type:"chat", date:"28 Nisan 2026", label:"Gece 03:49", msgs:[
+  ["S","03:49","Hayatım ben seninle evlenmek istiyorum seninle bir yuva kurmak istiyorum herşeyim sen ol istiyorum ilkim ve sonum olmanı istiyorum ve seni seviyorum"],
+  ["E","07:36","Bende açikçasi ilkim ve sonum ol istiyorum… o eli tuttuğum gün birakma mevzusu bitmiştir benim için 🥰😘"],
+  ["E","07:54","Bu evlenince sana opucuk verirse yalniz cok kavga ederiz kuşla😂😂"]],
+  caption:"İlkim ve sonum.<br>(Kuş hariç 😂)"},
+
+ {type:"chat", date:"20 Eylül 2026", label:"Nişan sabahı 💍", msgs:[
+  ["E","07:40","Günaydin bebeğim pardon nişanlimm🥰😘"],
+  ["S","08:49","Günaydın hayatım sana da tamam hayatım ayy pardon nişanlımm 😂🤭🥰😘"],
+  ["S","09:26","Ben biraz heyecanlı gibiyim de panik de var nasıl olacak şimdi bilmiyorum ya"]],
+  caption:"Ve o gün<br><b>nişanlım</b> oldun 💍"},
+
+ {type:"chat", date:"4 Ekim 2026", label:"Her şeye rağmen", msgs:[
+  ["S","00:54","Sen benim bu hayatta tek güvendiğim tek sığınağımsin sen iyiki varsın aşkım 🥹 … her şeye rağmen seninle olacağım olmak istiyorum 🥹❤️🥰😘"]],
+  caption:""},
+
+ {type:"chat", date:"5 Ekim 2026", label:"Gece 00:13", msgs:[
+  ["E","00:13","Tribinle herşeyinle mükemmel birisin… tripte atsan kizsanda küssende sen bir tanesin biliyorum birbirimize küsemiyoruz zatende… *İYİ Kİ SENSİN YA*"]],
+  caption:"Trip de attık, küstük de…<br>ama <b>birbirimize küsemedik.</b>"},
+
+ {type:"stats"},
+
+ {type:"chat", date:"29 Kasım 2026", label:"Bu gece", msgs:[
+  ["E","22:31","Tam 1 yil nice senelerimiz olur inşallah"],
+  ["S","22:34","Kesin kesin"]],
+  caption:""},
+
+ {type:"final"}
+];
+
+const STATS = [
+ {n:70020, l:"mesaj", big:true},
+ {n:15320, l:"kez “hayatım”"},
+ {n:3151,  l:"kez 😂"},
+ {n:205,   l:"kez “iyi geceler”"},
+ {n:192,   l:"kez “seni seviyorum”"},
+ {n:41,    l:"kez “özür dilerim”"}
+];
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const clamp = (v,a=0,b=1) => Math.max(a,Math.min(b,v));
+const eo = p => 1-Math.pow(1-p,3);
+const eio = p => p<.5 ? 4*p*p*p : 1-Math.pow(-2*p+2,3)/2;
+const fmt = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,".");
+const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const NAME = {E:"Eren", S:"Sevilay"};
+
+/* ---------- timeline ---------- */
+const TYPE=0.65, POP=0.35, CAP=3.0, FADE=0.6;
+function readTime(t){ return clamp(0.9 + t.length*0.036, 1.4, 8.0); }
+let T=0;
+for(const sc of STORY){
+  sc.start=T;
+  if(sc.type==="chapter"){ sc.dur=4.2; }
+  else if(sc.type==="stats"){ sc.dur=10.5; }
+  else if(sc.type==="final"){ sc.dur=17; }
+  else {
+    let t=0.9;
+    sc.sched=sc.msgs.map(([w,tm,tx],i)=>{
+      const prev = i>0 ? sc.msgs[i-1][0] : null;
+      const typ = (i===0 || prev!==w) ? TYPE : TYPE*0.6;
+      const o={who:w,time:tm,text:tx,t0:t,show:t+typ};
+      t = o.show + POP + readTime(tx);
+      return o;
+    });
+    sc.capAt = sc.caption ? t : null;
+    sc.dur = t + (sc.caption ? CAP : 0.6) + FADE;
+  }
+  T+=sc.dur;
+}
+const TOTAL=T;
+
+/* ---------- hearts (deterministic) ---------- */
+const HEARTS=[];
+(function(){
+  let s=7; const r=()=>{ s=(s*16807)%2147483647; return s/2147483647; };
+  const box=$("#hearts");
+  for(let i=0;i<16;i++){
+    const el=document.createElement("span"); el.textContent="♥";
+    const h={el,x:r()*520,size:12+r()*22,speed:.035+r()*.05,phase:r(),sway:10+r()*24,ws:.4+r()*.8};
+    el.style.fontSize=h.size+"px"; box.appendChild(h.el); HEARTS.push(h);
+  }
+})();
+function drawHearts(t,amount){
+  for(const h of HEARTS){
+    const k=(t*h.speed+h.phase)%1;
+    const y=1000-k*1080, x=h.x+Math.sin(t*h.ws+h.phase*6)*h.sway;
+    const o=amount*Math.sin(k*Math.PI)*.75;
+    h.el.style.transform=`translate(${x}px,${y}px) rotate(${Math.sin(t+h.phase*9)*14}deg)`;
+    h.el.style.opacity=o.toFixed(3);
+  }
+}
+
+/* ---------- scene builders ---------- */
+const root=$("#scene");
+let cur=-1, ctx=null;
+
+function build(i){
+  const sc=STORY[i]; root.innerHTML=""; ctx={};
+  const el=document.createElement("div"); el.className="layer "+sc.type; root.appendChild(el); ctx.el=el;
+  if(sc.type==="chapter"){
+    el.innerHTML=`<div class="kicker">${sc.kicker}</div><h1>${sc.title}</h1><p>${sc.sub}</p><div class="line"></div>`;
+    ctx.parts=[...el.children];
+  } else if(sc.type==="chat"){
+    el.innerHTML=`<div class="head"><div class="ava">S</div><div class="who"><b>Sevilay 🤍</b><small>çevrimiçi</small></div><div class="icons">📹 📞</div></div>
+      <div class="datepill">${sc.date}<i>${sc.label}</i></div><div class="list"></div>`;
+    const list=el.querySelector(".list");
+    ctx.status=el.querySelector(".who small"); ctx.pill=el.querySelector(".datepill");
+    ctx.items=sc.sched.map(m=>{
+      const w=document.createElement("div"); w.className="wrap";
+      w.innerHTML=`<div class="msg ${m.who}"><div class="bub"><span class="nm">${NAME[m.who]}</span><span class="tx">${esc(m.text)}</span><span class="tm">${m.time}</span></div></div>`;
+      list.appendChild(w); return {w,inner:w.firstChild};
+    });
+    const ty=document.createElement("div"); ty.className="wrap";
+    ty.innerHTML=`<div class="msg typing"><div class="bub"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div></div>`;
+    list.appendChild(ty); ctx.ty=ty; ctx.tyMsg=ty.firstChild; ctx.dots=[...ty.querySelectorAll(".dot")];
+    // measure natural heights
+    for(const it of ctx.items){ it.h=it.w.scrollHeight; }
+    ctx.tyH=ty.scrollHeight;
+    if(sc.caption){
+      const c=document.createElement("div"); c.className="caption"; c.innerHTML=`<p>${sc.caption}</p>`; el.appendChild(c); ctx.cap=c;
+    }
+  } else if(sc.type==="stats"){
+    el.innerHTML=`<div class="kicker">Bir yılda</div><h2>Biz, rakamlarla</h2>`+
+      STATS.map(s=>`<div class="row${s.big?" big":""}"><span class="n">0</span><span class="l">${s.l}</span></div>`).join("")+
+      `<div class="foot">…ve her “özür dilerim”den sonra<br>yine bir “seni seviyorum” geldi.</div>`;
+    ctx.head=[el.children[0],el.children[1]]; ctx.rows=[...el.querySelectorAll(".row")]; ctx.foot=el.querySelector(".foot");
+  } else if(sc.type==="final"){
+    el.innerHTML=`<div class="dates">
+        <div class="d"><b>9 Aralık 2025</b> · bir “Merhaba”</div>
+        <div class="d"><b>20 Eylül 2026</b> · bir yüzük 💍</div>
+        <div class="d"><b>9 Mayıs 2027</b> · bir ömür 🤍</div></div>
+      <h1>Bunca şeye rağmen<em>birlikteyiz.</em></h1>
+      <div class="sig">İyi ki sensin Sevilay'ım.<small>Eren ♥ Sevilay</small></div>
+      <div class="bigheart">♥</div>`;
+    ctx.parts=[...el.querySelectorAll(".d"), el.querySelector("h1"), el.querySelector(".sig"), el.querySelector(".bigheart")];
+  }
+}
+
+function show(el,p,dy=16){ el.style.opacity=p.toFixed(3); el.style.transform=`translateY(${((1-p)*dy).toFixed(2)}px)`; }
+
+function render(t){
+  t=clamp(t,0,TOTAL-0.0001);
+  let i=STORY.findIndex(s=>t>=s.start && t<s.start+s.dur); if(i<0) i=STORY.length-1;
+  if(i!==cur){ build(i); cur=i; }
+  const sc=STORY[i], lt=t-sc.start;
+  const fade=sc.type==="final" ? clamp(lt/0.8) : Math.min(clamp(lt/0.5), clamp((sc.dur-lt)/FADE));
+  ctx.el.style.opacity=fade.toFixed(3);
+  const isChat=sc.type==="chat";
+  $("#bg-chat").style.opacity = isChat ? 1 : 0;
+  drawHearts(t, isChat ? 0.12 : (sc.type==="final" ? 1 : 0.7));
+
+  if(sc.type==="chapter"){
+    ctx.parts.forEach((p,k)=>show(p,eo(clamp((lt-0.3-k*0.45)/0.9)),22));
+    ctx.parts[3].style.width=(eo(clamp((lt-1.4)/1.2))*220)+"px";
+  }
+  else if(isChat){
+    show(ctx.pill,eo(clamp((lt-0.1)/0.6)),-10);
+    let typing=null;
+    sc.sched.forEach((m,k)=>{
+      const it=ctx.items[k], p=eo(clamp((lt-m.show)/POP));
+      it.w.style.height=(it.h*p).toFixed(2)+"px";
+      it.inner.style.opacity=clamp(p*1.4).toFixed(3);
+      it.inner.style.transform=`translateY(${((1-p)*14).toFixed(2)}px) scale(${(0.94+0.06*p).toFixed(4)})`;
+      it.inner.style.transformOrigin = m.who==="E" ? "100% 100%" : "0 100%";
+      if(lt>=m.t0 && lt<m.show+0.2) typing={m,k};
+    });
+    if(typing){
+      const {m}=typing;
+      const pin=eo(clamp((lt-m.t0)/0.22)), pout=1-eo(clamp((lt-m.show)/0.2));
+      const p=Math.min(pin,pout);
+      ctx.ty.style.height=(ctx.tyH*p).toFixed(2)+"px";
+      ctx.tyMsg.className="msg typing "+m.who; ctx.tyMsg.style.opacity=p.toFixed(3);
+      ctx.dots.forEach((d,j)=>{ d.style.transform=`translateY(${(-Math.max(0,Math.sin(lt*9-j*0.9))*5).toFixed(2)}px)`; });
+      ctx.status.textContent = m.who==="S" ? "yazıyor…" : "çevrimiçi";
+      ctx.status.className = m.who==="S" ? "typing" : "";
+    } else {
+      ctx.ty.style.height="0px"; ctx.status.textContent="çevrimiçi"; ctx.status.className="";
+    }
+    if(ctx.cap){ show(ctx.cap, eo(clamp((lt-sc.capAt)/0.9)), 24); }
+  }
+  else if(sc.type==="stats"){
+    ctx.head.forEach((h,k)=>show(h,eo(clamp((lt-0.2-k*0.3)/0.8)),18));
+    ctx.rows.forEach((r,k)=>{
+      const st=1.1+k*0.55, p=eo(clamp((lt-st)/0.6));
+      show(r,p,18);
+      r.firstChild.textContent=fmt(STATS[k].n*eio(clamp((lt-st)/2.2)));
+    });
+    show(ctx.foot,eo(clamp((lt-6.4)/1.1)),18);
+  }
+  else if(sc.type==="final"){
+    const at=[0.6,1.5,2.4,4.0,6.6,8.2];
+    ctx.parts.forEach((p,k)=>show(p,eo(clamp((lt-at[k])/1.2)),k===3?28:18));
+    const hb=ctx.parts[5]; const beat=1+0.08*Math.max(0,Math.sin(lt*5.2))*clamp(lt-8.2);
+    hb.style.transform+=` scale(${beat.toFixed(4)})`;
+  }
+  $("#progress").style.width=(t/TOTAL*100).toFixed(3)+"%";
+}
+
+/* ---------- fit to screen ---------- */
+function fit(){
+  if(document.body.classList.contains("rendering")) { $("#stage").style.transform="none"; return; }
+  const s=Math.min(innerWidth/540, innerHeight/960);
+  $("#stage").style.transform=`scale(${s})`;
+}
+addEventListener("resize",fit);
+
+/* ---------- playback ---------- */
+let playing=false, base=0, offset=0, raf=0, ended=false;
+function now(){ return performance.now()/1000; }
+function loop(){
+  const t=offset+(now()-base);
+  render(t);
+  if(t>=TOTAL){ playing=false; ended=true; $("#endbar").style.display="flex"; return; }
+  raf=requestAnimationFrame(loop);
+}
+function play(){ if(playing) return; playing=true; ended=false; base=now(); $("#pause").style.display="none"; $("#endbar").style.display="none"; raf=requestAnimationFrame(loop); }
+function pause(){ if(!playing) return; offset+=now()-base; playing=false; cancelAnimationFrame(raf); $("#pause").style.display="flex"; }
+$("#play").addEventListener("click",e=>{ e.stopPropagation(); $("#overlay").style.display="none"; offset=0; play(); });
+$("#replay").addEventListener("click",e=>{ e.stopPropagation(); offset=0; cur=-1; play(); });
+$("#stage").addEventListener("click",e=>{
+  if(e.target.closest("#overlay,#endbar,a,button")) return;
+  if(ended) return;
+  playing ? pause() : play();
+});
+addEventListener("keydown",e=>{ if(e.code==="Space"){ e.preventDefault(); if($("#overlay").style.display!=="none") $("#play").click(); else if(!ended) (playing?pause():play()); }});
+
+/* ---------- video export hooks ---------- */
+window.__TOTAL=TOTAL;
+window.__seek=t=>render(t);
+if(new URLSearchParams(location.search).has("render")) document.body.classList.add("rendering");
+
+(document.fonts ? document.fonts.ready : Promise.resolve()).then(()=>{ fit(); render(0); window.__ready=true; });
+</script>
+</body>
+</html>
