@@ -76,6 +76,15 @@ html,body{margin:0;height:100%;background:#12101e;overflow:hidden;font-family:va
 .final .sig{margin-top:44px;font:italic 23px/1.5 var(--serif);color:#fff3f7}
 .final .sig small{display:block;margin-top:10px;font:600 13px/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-style:normal}
 .final .bigheart{font-size:58px;margin-top:30px;color:#ff6f9c;text-shadow:0 0 34px #ff6f9caa}
+/* ---------- promise ---------- */
+.promise{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 40px}
+.promise .kicker{font:600 14px/1 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-bottom:34px}
+.promise p{margin:0 0 22px;font:400 27px/1.42 var(--serif);color:#fff3f7}
+.promise p b{font-weight:400;color:var(--rose)}
+.promise .hi{font:italic 40px/1.2 var(--serif);color:var(--rose);margin-bottom:30px}
+.promise .vow{margin-top:18px;font:italic 46px/1.2 var(--serif);color:var(--gold);text-shadow:0 0 26px #f3c96955}
+.promise .from{margin-top:20px;font:italic 26px var(--serif);color:var(--muted)}
+.promise .from::before{content:"— "}
 /* ---------- ui ---------- */
 #progress{position:absolute;left:0;bottom:0;height:3px;width:0;background:linear-gradient(90deg,var(--gold),var(--rose));z-index:30}
 #overlay{position:absolute;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 44px;background:radial-gradient(ellipse at 50% 20%,#3a2a4f 0,transparent 60%),#12101ef2}
@@ -109,7 +118,7 @@ html,body{margin:0;height:100%;background:#12101e;overflow:hidden;font-family:va
   <div id="overlay">
     <div class="kicker">9 Aralık 2025 · 9 Aralık 2026</div>
     <h1>Bir Yılımız</h1>
-    <p>Bunca şeye rağmen birlikteyiz.</p>
+    <p>Bebeğim, bu bir yılımızın hikâyesi.<br>Bunca şeye rağmen birlikteyiz.</p>
     <button id="play" type="button">İzlemeye başla&nbsp; ▶</button>
     <small>Sesini aç, şarkımız da çalacak 🎶<br>Durdurmak için ekrana dokun.</small>
     <a href="./">← Ana sayfa</a>
@@ -123,7 +132,7 @@ html,body{margin:0;height:100%;background:#12101e;overflow:hidden;font-family:va
    E = Eren, S = Sevilay
    ========================================================= */
 const STORY = [
- {type:"chapter", kicker:"Bölüm 1", title:"Bir <em>Merhaba</em>", sub:"Her şey tek bir mesajla başladı…"},
+ {type:"chapter", kicker:"Bölüm 1", title:"Bir <em>Merhaba</em>", sub:"Bebeğim, her şey tek bir mesajla başladı…"},
 
  {type:"chat", date:"9 Aralık 2025", label:"Her şeyin başladığı akşam", msgs:[
   ["E","19:23","((Merhaba nasılsın))"],
@@ -132,24 +141,24 @@ const STORY = [
   ["S","20:11","Vallahi böyle şeyleri ben de anlamıyorum sen de kusura bakma saçmalarsam 😂"],
   ["E","20:11","__İki anlamayan bir şekil anlaşicaz__ o zaman yapicak birşey yok😅"],
   ["S","20:13","Aynen öyle ((zamanla anlaşacağız))"]],
-  caption:"İki anlamayan…<br>ve gerçekten <b>anlaştık.</b>"},
+  caption:"İki anlamayan demiştik bebeğim…<br>ama bak, <b>ne güzel anlaştık.</b>"},
 
  {type:"chat", date:"13 Aralık 2025", label:"İlk buluşma", msgs:[
   ["S","21:50","Bu arada sağ ol teşekkür ederim her şey için __güzel bir gün oldu benim için__"],
   ["E","21:53","Hayirlisi olsun her zaman bende teşekkür ederim __bugub mutluydum seninle__ fazla konuşamadim ama düzelir o da😅"],
   ["S","21:54","Bakalım hayırlısı __alışırsın sende konuşursun zamanla__ 😊😂"]],
-  caption:"Az konuştuk.<br>Ama kalbimiz <b>çok şey</b> söyledi."},
+  caption:"O gün az konuştum bebeğim,<br>ama kalbim <b>seni çoktan seçmişti.</b>"},
 
  {type:"chat", date:"1 Ocak 2026", label:"İlk yılbaşımız", msgs:[
   ["E","00:07","Yeni yıldan mucizeler istemiyorum aslında. Seninle sıradan günlerin bile özel olmasını seviyorum. Birlikte gülmek, birlikte susmak, birlikte hayal kurmak bana fazlasıyla yetiyor. Zaman geçtikçe seni daha iyi tanıyorum ve her geçen gün seni biraz daha seviyorum.__Bu yeni yılda elimi bırakma.__ Mutlu olduğumuz anlarda da, zorlandığımız günlerde de yan yana kalalım. Aynı yolda, aynı kalpte yürüyelim. Çünkü benim için yeni yıl demek seninle geçirilen bir gün daha demek.İyi ki varsın, iyi ki hayatımdasın. Yeni yılımız, yeni anılarımız ve bitmeyen sevgimiz olsun🫣🤍❤️🥰"]],
-  caption:"“Elimi bırakma.”<br><b>Bırakmadık.</b>"},
+  caption:"“Elimi bırakma” demiştim…<br><b>Bırakmadın bebeğim.</b>"},
 
  {type:"chat", date:"9 Ocak 2026", label:"1. ayımız", msgs:[
   ["E","01:28","1 ay önce hayatımda yeni bir sayfa açıldı.O sayfada sen varsın Ve ben bu hikâyeyi seninle yazmayı çok seviyorum.\nİyi ki hayatimdasin,((seni seviyorum))❤️🥰🤍"],
   ["S","01:29","Bende yeni bir sayfa açtım o sayfada sen varsın evet seninle yepyeni bir sayfa yeni yıl yaşamak istiyorum ben de bu yıl bize daha uzun daha çok aylar yıllar zaman geçirmeyi nasip etsin inşallah her şeyin hayırlısı olsun her şey gönlümüzce olsun inşallah 🥰"],
   ["S","01:31","Bu arada seni seviyorum diyemem şimdi ama bende senden hoşlanıyorum 🥰❤️  ve __seni sevmek istiyorum gerçekten seveceğimi de biliyorum__ 🤍"],
   ["E","01:31","((Ben burdayim bekliyorum)) seveceğin günleride inşallah yaşayip göreceğiz birlikte"]],
-  caption:"İlk “seni seviyorum”…<br>ve bir <b>“bekliyorum.”</b>"},
+  caption:"Sen “seveceğim” dedin,<br>ben <b>bekledim.</b> İyi ki bekledim."},
 
  {type:"chat", date:"17 Şubat 2026", label:"Gece 01:01", msgs:[
   ["E","01:01","İyi geceler prensesim tatli rüyalar Allah rahatlik versin iyi uykular❤️🥰"],
@@ -157,9 +166,9 @@ const STORY = [
   ["S","01:01","((Seni seviyorum ❤️))"],
   ["S","01:02","Sadece söylemek istedim ❤️🤭"],
   ["E","01:02","Hmm __Ben seni daha çok seviyorum__ bir tanem❤️"]],
-  caption:"Bekleyen kalbe,<br>gece birde gelen <b>cevap.</b>"},
+  caption:"Gece biri bir geçe…<br>hayatımın en güzel <b>“seni seviyorum”u.</b>"},
 
- {type:"chapter", kicker:"Bölüm 2", title:"Bunca <em>şey…</em>", sub:"Her hikâye kolay yazılmaz."},
+ {type:"chapter", kicker:"Bölüm 2", title:"Bunca <em>şey…</em>", sub:"Biliyorum bebeğim, kolay olmadı."},
 
  {type:"chat", date:"22 Ocak 2026", label:"İlk yanlış anlaşılma", msgs:[
   ["S","21:43","Kapatalım artık konuyu gerçekten"],
@@ -168,7 +177,7 @@ const STORY = [
   ["E","21:48","((Özür dilerim🤍))"],
   ["S","21:51","Tamam her neyse artık __bende özür dilerim__"],
   ["E","21:52","İçimiz rahatladiğina göre sorun yok"]],
-  caption:"İlk kez öğrendik:<br>özür dilemek <b>kaybetmek değil.</b>"},
+  caption:"İlk orada öğrendik bebeğim:<br>özür dilemek <b>kaybetmek değil.</b>"},
 
  {type:"chat", date:"8 Mart 2026", label:"Gece 00:52", msgs:[
   ["S","00:52","Yok ben konuşmak istemiyorum"],
@@ -178,7 +187,7 @@ const STORY = [
   ["E","00:56","((Kalp krizi geçirdim burda))"],
   ["S","00:57","((Şaka şaka)) korkma şaka yaptım 😂"],
   ["E","01:02","Bugün sadece Kadınlar Günü olduğu için değil, __hayatıma geldiğin için de kutlamak istiyorum seni.__ Sen benim hayatıma gelen en güzel tesadüf en sıcak huzur oldun kalbimde. Gülüşünle günümü güzelleştiren varlığınla kalbimi tamamlayan o özel kadınsın.\nİyi ki varsın iyi ki hayatımdasın. Güçlü güzel ve kalbi sevgi dolu kadın Kadınlar Günün kutlu olsun Seni çok seviyorum 💐❤️"]],
-  caption:"Bazı kavgalar<br>sadece <b>Sevilay'ın şakasıydı</b> 😂"},
+  caption:"O gece kalbim duruyordu bebeğim 😂<br><b>Bir daha böyle şaka yok!</b>"},
 
  {type:"chat", date:"28 Mart 2026", label:"Kırıldığımız gün", msgs:[
   ["E","22:52","Ama bugün __kalbimi kirdin biraz__ 🥹 ayriliriz en fazla tarzinda konuştun Rabbim ayirmasin."],
@@ -186,17 +195,17 @@ const STORY = [
   ["S","23:03","__Özür dilerim seni kırdığım için__"],
   ["E","23:18","Ben olaylari çözerken sadece elimden tutman🥹((güç kaynağim sensin))"],
   ["S","23:19","((Her zaman))"]],
-  caption:"Kırıldık.<br>Ama <b>elimizi bırakmadık.</b>"},
+  caption:"Kırıldık bebeğim…<br>ama <b>elini hiç bırakmadım.</b>"},
 
  {type:"chat", date:"28 Nisan 2026", label:"Güven", msgs:[
   ["E","01:28","Elimden geldiğince tekrar __gönlünüde güveninide kazanirim__ inşallah 🥹😇"],
   ["S","03:51","__Ben Sana güvenmeyi seçiyorum__ ama beni yanıltma olur mu"],
   ["E","07:00","((Seni yaniltmicam)) merak etme güzelim bende seni çok seviyorum gerçekten ve eşim ol istiyorum inşallah yolumuza taşta çiksa omuz omuza gidebilelim ben seni o yolda taşirim merak etme bebeğim🥰😘"]],
-  caption:"Güven bir seçimdi.<br>İkimiz de <b>birbirimizi seçtik.</b>"},
+  caption:"Bana güvenmeyi seçtin.<br><b>Seni hiç yanıltmayacağım.</b>"},
 
  {type:"chat", date:"24 Mayıs 2026", label:"Yorulduğumuz zaman", msgs:[
   ["S","11:52","Evet hayatım doğru söylüyorsun haklısın da pes ediyor gibi görünüyorum __pes ediyorum ama pes etmiyorum aslında__ yani evet yoruluyorum bu durumdan sıkılıyorum şu an bunlar benim yaşayabileceğim bir durum var bu konular birbirimizi biraz ağır bir büyük sorunlar sorumluluklar yaşıma göre diyorum evet biliyorum her zaman yanımda olduğunu olmaya da devam edeceksin biliyorum sana çok teşekkür ediyorum __iyi ki varsın ve iyi ki sen hayatımdasın__ bana bu kadar destek verdiğin için yanımda olduğun için"]],
-  caption:"Yorulduk.<br>Ama <b>pes etmedik.</b>"},
+  caption:"Yorulduğunu biliyorum bebeğim…<br>ama <b>ikimiz de pes etmedik.</b>"},
 
  {type:"chat", date:"14 Temmuz 2026", label:"En zor gün", msgs:[
   ["S","12:34","Evisi biz nişan falan yapmayalım biz ayrılalım"],
@@ -204,11 +213,11 @@ const STORY = [
   ["S","12:37","__İstiyorum hem de çok istiyorum__ ben de böyle kendi düğününü Beyazlar içinde gelinliğimle oynamayı dans etmeyi çok isterim hayalim yani her kızın hayalidir"],
   ["E","12:38","__Tamam biz yapalim dugunu__ gelen gelir gelmeyeni zorlamam"],
   ["S","12:38","((Ciddi mi diyorsun))"]],
-  caption:"Ciddiydi.<br>İki ay sonra <b>nişanlandık</b> 💍"},
+  caption:"Ciddiydim bebeğim.<br>İki ay sonra <b>nişanlandık</b> 💍"},
 
  {type:"chat", date:"8 Kasım 2026", label:"Gece 02:31", msgs:[
   ["E","02:31","biliyorum bugün biraz canını sıktım ve haklısın da sana kızamıyorum çünkü hatanın bende olduğunun farkındayım ama ne olursa olsun __geceyi böyle kapatmak istemiyorum__ seninle aramızda bi soğukluk olsun istemiyorum seni üzmek gerçekten istediğim son şey belki şu an bana biraz kırgınsın ama umarım sabah uyandığında her şey daha güzel olur iyi ki varsın iyi geceler güzelim seni çok seviyorum güzel uyu olur mu😘😘😘😘😘🥹🥹🥹"]],
-  caption:"Hiçbir geceyi<br><b>küs kapatmadık.</b>"},
+  caption:"Seninle hiçbir geceyi<br><b>küs kapatmak istemem.</b>"},
 
  {type:"chat", date:"12 Kasım 2026", label:"Son kavgamız", msgs:[
   ["S","11:21","Tamam ben seni kırdım farkındayım __özür dilerim__ 🥹"],
@@ -217,34 +226,34 @@ const STORY = [
   ["S","11:32","Bende özür dilerim"],
   ["E","11:33","🥹((seviyorum seni hayatim)) ❤️😘"],
   ["S","11:33","((Bende seni seviyorum)) 🥹🥰😘"]],
-  caption:"Her kavganın sonu<br>aynı <b>iki kelimeydi.</b>"},
+  caption:"Her kavgamızın sonu<br>aynı <b>iki kelimeydi bebeğim.</b>"},
 
- {type:"chapter", kicker:"Bölüm 3", title:"…yine de <em>birlikteyiz</em>", sub:"Çünkü biz birbirimizi seçtik."},
+ {type:"chapter", kicker:"Bölüm 3", title:"…yine de <em>birlikteyiz</em>", sub:"Çünkü ben seni seçtim, sen de beni."},
 
  {type:"chat", date:"28 Mart 2026", label:"Seçim", msgs:[
   ["S","23:21","Ne demek hayatım sen böyle kararlı olacaksan öyle olacaksa __hep yanındayım__"],
   ["E","23:25","Çünkü ailemi ben secmedim sevmek doğal olarak geldi hepsinde ama __seni ben seçtim sende beni__ bu bizim tercihimiz oldu"]],
-  caption:"Sen beni,<br>ben seni <b>seçtim.</b>"},
+  caption:"Ailemi ben seçmedim…<br>ama <b>seni ben seçtim.</b>"},
 
  {type:"chat", date:"30 Mart 2026", label:"Bir teklif", msgs:[
   ["S","22:47","Aşkım ben seninle yaşamak seninle olmak istiyorum ve bu yüzden de babamla annemle konuşup tarih belirlemeyi düşünüyorum babam da tamam derse uygunsa Ekim gibi falan da ((takalım yüzükleri)) 🫣🤭🥰😘"]],
-  caption:"Ve o gün,<br>yüzüğün <b>hayali</b> başladı."},
+  caption:"Yüzüğün hayalini<br><b>sen başlattın bebeğim.</b>"},
 
  {type:"chat", date:"28 Nisan 2026", label:"Gece 03:49", msgs:[
   ["S","03:49","Hayatım ben seninle evlenmek istiyorum seninle bir yuva kurmak istiyorum herşeyim sen ol istiyorum __ilkim ve sonum olmanı istiyorum__ ve seni seviyorum hayat bize daha neler gösterecek bilmiyorum ama aşacağız inşallah sende eminim ki bana karşı çok kırıldın biliyorum ama bende bunu telafi etmeye çalışacağım umarım güzelce uyur dinlenirsin uykunu güzel al çünkü çok yoruluyorsun biliyorum ama bunlar inşallah bir gün geçecek"],
   ["E","07:36","Bende açikçasi __ilkim ve sonum ol istiyorum__ her konuda birlikte öğrenelim birlikte yapalim aramizda konuşurken aramizda kalsin lafi geçmesin kimseye anlatmiyalim ben kimsede hissedemediğim duygulari sende hissettim birakmayada niyetim yok merak etme o eli tuttuğum gün birakma mevzusu bitmiştir benim için bende söyleyemeyeceğim kadar çok seviyorum seni senin incinmenide kirilmanida istemem tek korkum bu bilmiyorum aslinda insan bir insana bu kadar bağlanirmi deselerdi bana önceden yok derdim ama ben sana bağlandim sevdim sevildiğimi hissettim hepte öyle kalsin istiyorum 🥰😘🥰"],
   ["E","07:54","Bu evlenince sana opucuk verirse yalniz cok kavga ederiz kuşla😂😂"]],
-  caption:"İlkim ve sonum.<br>(Kuş hariç 😂)"},
+  caption:"İlkim ve sonumsun bebeğim.<br>(Kuş hariç 😂)"},
 
  {type:"chat", date:"20 Eylül 2026", label:"Nişan sabahı 💍", msgs:[
   ["E","07:40","Günaydin bebeğim ((pardon nişanlimm))🥰😘"],
   ["S","08:49","Günaydın hayatım sana da tamam hayatım ayy ((pardon nişanlımm)) 😂🤭🥰😘"],
   ["S","09:26","Ben biraz heyecanlı gibiyim de panik de var nasıl olacak şimdi bilmiyorum ya"]],
-  caption:"Ve o gün<br><b>nişanlım</b> oldun 💍"},
+  caption:"Ve o sabah<br><b>nişanlım</b> oldun 💍"},
 
  {type:"chat", date:"5 Ekim 2026", label:"Gece 00:13", msgs:[
   ["E","00:13","Tribinle herşeyinle mükemmel birisin valla he yalan yok tripte atsan kizsanda küssende sen bir tanesin biliyorum __birbirimize küsemiyoruz  zatende__ yani nediyim valla bir tanesin asalet akiyor yaa bugun iyiydi bak neden biliyormusun ikimizde tavrimizi bozmadik arkamizda durduk birbirimizin nediyim ya sana valla dökemiyorum yazilara ama valla iyi ki bak altini çiziyim ((*İYİ Kİ SENSİN YA*))"]],
-  caption:"Trip de attık, küstük de…<br>ama <b>birbirimize küsemedik.</b>"},
+  caption:"Trip de attın, küstün de…<br>ama <b>birbirimize küsemedik.</b>"},
 
  {type:"stats"},
 
@@ -252,6 +261,8 @@ const STORY = [
   ["E","22:31","Tam 1 yil __nice senelerimiz olur inşallah__ bu videoda ne kadar birbirimize iyi geceler dediğimiz hepsi değil tabiki"],
   ["S","22:34","((Kesin kesin))"]],
   caption:""},
+
+ {type:"promise"},
 
  {type:"final"}
 ];
@@ -292,6 +303,7 @@ for(const sc of STORY){
   if(sc.type==="chapter"){ sc.dur=4.2; }
   else if(sc.type==="stats"){ sc.dur=10.5; }
   else if(sc.type==="final"){ sc.dur=17; }
+  else if(sc.type==="promise"){ sc.dur=19; }
   else {
     let t=0.9;
     sc.sched=sc.msgs.map(([w,tm,tx],i)=>{
@@ -367,17 +379,26 @@ function build(i){
       const c=document.createElement("div"); c.className="caption"; c.innerHTML=`<p>${sc.caption}</p>`; el.appendChild(c); ctx.cap=c;
     }
   } else if(sc.type==="stats"){
-    el.innerHTML=`<div class="kicker">Bir yılda</div><h2>Biz, rakamlarla</h2>`+
+    el.innerHTML=`<div class="kicker">Bir yılda</div><h2>Bir yılımız, rakamlarla</h2>`+
       STATS.map(s=>`<div class="row${s.big?" big":""}"><span class="n">0</span><span class="l">${s.l}</span></div>`).join("")+
-      `<div class="foot">…ve her “özür dilerim”den sonra<br>yine bir “seni seviyorum” geldi.</div>`;
+      `<div class="foot">…ve her “özür dilerim”den sonra<br>yine bir “seni seviyorum” geldi bebeğim.</div>`;
     ctx.head=[el.children[0],el.children[1]]; ctx.rows=[...el.querySelectorAll(".row")]; ctx.foot=el.querySelector(".foot");
+  } else if(sc.type==="promise"){
+    el.innerHTML=`<div class="kicker">Sana bir sözüm var</div>
+      <p class="hi">Bebeğim,</p>
+      <p>Bütün zorlukları <b>beraber</b> aştık.</p>
+      <p>Bundan sonra gelenleri de<br><b>beraber</b> aşacağız.</p>
+      <p>Ve sonunda güzel bir <b>yuvamız</b>,<br>bir <b>ailemiz</b>, <b>çocuklarımız</b> olacak.</p>
+      <p class="vow">Söz veriyorum. 🤍</p>
+      <div class="from">Eren</div>`;
+    ctx.parts=[...el.children];
   } else if(sc.type==="final"){
     el.innerHTML=`<div class="dates">
         <div class="d"><b>9 Aralık 2025</b> · bir “Merhaba”</div>
         <div class="d"><b>20 Eylül 2026</b> · bir yüzük 💍</div>
         <div class="d"><b>9 Mayıs 2027</b> · bir ömür 🤍</div></div>
       <h1>Bunca şeye rağmen<em>birlikteyiz.</em></h1>
-      <div class="sig">İyi ki sensin Sevilay'ım.<small>Eren ♥ Sevilay</small></div>
+      <div class="sig">İyi ki sensin bebeğim.<small>Eren ♥ Sevilay</small></div>
       <div class="bigheart">♥</div>`;
     ctx.parts=[...el.querySelectorAll(".d"), el.querySelector("h1"), el.querySelector(".sig"), el.querySelector(".bigheart")];
   }
@@ -395,7 +416,7 @@ function render(t){
   const isChat=sc.type==="chat";
   $("#bg-chat").style.opacity = isChat ? 1 : 0;
   document.body.style.background = isChat ? "#0b141a" : "#12101e";
-  drawHearts(t, isChat ? 0.12 : (sc.type==="final" ? 1 : 0.7));
+  drawHearts(t, isChat ? 0.12 : (sc.type==="final"||sc.type==="promise" ? 1 : 0.7));
 
   if(sc.type==="chapter"){
     ctx.parts.forEach((p,k)=>show(p,eo(clamp((lt-0.3-k*0.45)/0.9)),22));
@@ -438,6 +459,10 @@ function render(t){
       r.firstChild.textContent=fmt(STATS[k].n*eio(clamp((lt-st)/2.2)));
     });
     show(ctx.foot,eo(clamp((lt-6.4)/1.1)),18);
+  }
+  else if(sc.type==="promise"){
+    const at=[0.4,1.2,2.9,5.3,8.2,11.6,13.6];
+    ctx.parts.forEach((p,k)=>show(p,eo(clamp((lt-at[k])/1.3)),20));
   }
   else if(sc.type==="final"){
     const at=[0.6,1.5,2.4,4.0,6.6,8.2];
