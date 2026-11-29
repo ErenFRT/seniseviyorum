@@ -76,6 +76,29 @@ html,body{margin:0;height:100%;background:#12101e;overflow:hidden;font-family:va
 .final .sig{margin-top:44px;font:italic 23px/1.5 var(--serif);color:#fff3f7}
 .final .sig small{display:block;margin-top:10px;font:600 13px/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-style:normal}
 .final .bigheart{font-size:58px;margin-top:30px;color:#ff6f9c;text-shadow:0 0 34px #ff6f9caa}
+/* ---------- envelope & letter ---------- */
+.envelope .tease{position:absolute;top:190px;left:0;right:0;text-align:center;margin:0;font:italic 30px/1.3 var(--serif);color:#fff3f7}
+.env{position:absolute;left:50%;top:56%;width:380px;height:250px;perspective:900px}
+.env .back{position:absolute;inset:0;background:#b8566f;border-radius:10px;box-shadow:0 24px 60px #0008}
+.env .front{position:absolute;inset:0;z-index:3;border-radius:10px;background:
+  linear-gradient(32deg,#e891a8 0 50%,transparent 50.4%) left/50.2% 100% no-repeat,
+  linear-gradient(-32deg,#e891a8 0 50%,transparent 50.4%) right/50.2% 100% no-repeat,
+  linear-gradient(0deg,#f2a9bc 0 52%,transparent 52.4%);display:flex;align-items:flex-end;justify-content:center}
+.env .to{font:italic 26px var(--serif);color:#6d2440;margin-bottom:26px}
+.env .flap{position:absolute;left:0;right:0;top:0;height:150px;z-index:4;transform-origin:50% 0;
+  clip-path:polygon(0 0,100% 0,50% 100%);background:linear-gradient(180deg,#f7b9c8,#e58aa3);border-radius:10px 10px 0 0;backface-visibility:visible}
+.env .paper-in{position:absolute;left:24px;right:24px;top:16px;height:210px;z-index:2;background:#fff7f0;border-radius:6px;box-shadow:0 4px 14px #0003;display:flex;justify-content:center;padding-top:22px}
+.env .paper-in span{color:#c94f78;font-size:30px}
+.env .seal{position:absolute;left:50%;top:150px;z-index:5;width:62px;height:62px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e0476f,#9e1f44);color:#ffd5df;display:flex;align-items:center;justify-content:center;font-size:28px;box-shadow:0 4px 12px #0007,inset 0 -3px 6px #0005}
+.letter .sheet{position:absolute;left:50%;top:50%;width:470px;padding:44px 38px 40px;background:#fff7f0;border-radius:14px;box-shadow:0 30px 80px #000a;color:#55283d}
+.letter .sheet::before{content:"";position:absolute;inset:10px;border:1px solid #c94f7826;border-radius:9px;pointer-events:none}
+.letter p{margin:0 0 18px;font:400 25px/1.45 var(--serif)}
+.letter p:last-child{margin-bottom:0}
+.letter p b{font-weight:400;color:#b03a62}
+.letter .hi{font:italic 38px/1.2 var(--serif);color:#b03a62}
+.letter .vow{font:italic 32px/1.3 var(--serif);color:#b03a62}
+.letter .sig{display:block;text-align:right;font:italic 28px var(--serif);color:#795164}
+.letter .sig::before{content:"— "}
 /* ---------- promise ---------- */
 .promise{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 40px}
 .promise .kicker{font:600 14px/1 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-bottom:34px}
@@ -89,7 +112,9 @@ html,body{margin:0;height:100%;background:#12101e;overflow:hidden;font-family:va
 #progress{position:absolute;left:0;bottom:0;height:3px;width:0;background:linear-gradient(90deg,var(--gold),var(--rose));z-index:30}
 #overlay{position:absolute;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 44px;background:radial-gradient(ellipse at 50% 20%,#3a2a4f 0,transparent 60%),#12101ef2}
 #overlay .kicker{font:600 14px/1 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
-#overlay h1{font:400 50px/1.12 var(--serif);margin:20px 0 14px}
+#overlay h1{font:400 42px/1.15 var(--serif);margin:14px 0 14px}
+#overlay .lock{font-size:74px;margin-top:26px;animation:bob 2.4s ease-in-out infinite;filter:drop-shadow(0 10px 24px #ff6f9c66)}
+@keyframes bob{50%{transform:translateY(-10px) rotate(-4deg)}}
 #overlay p{font:italic 21px/1.5 var(--serif);color:var(--muted);margin:0 0 34px}
 #overlay button{font:600 19px var(--sans);color:#3a1023;background:linear-gradient(135deg,#ffd0dd,#ffa0bb);border:0;border-radius:999px;padding:17px 34px;box-shadow:0 10px 34px #ff6f9c55;cursor:pointer}
 #overlay small{display:block;margin-top:22px;font:400 14px/1.5 var(--sans);color:#ffffff80}
@@ -116,10 +141,11 @@ html,body{margin:0;height:100%;background:#12101e;overflow:hidden;font-family:va
   <div id="pause">❚❚</div>
   <div id="endbar"><button id="replay" type="button">↺ Baştan izle</button><a href="./">♥ Ana sayfa</a></div>
   <div id="overlay">
-    <div class="kicker">9 Aralık 2025 · 9 Aralık 2026</div>
-    <h1>Bir Yılımız</h1>
-    <p>Bebeğim, bu bir yılımızın hikâyesi.<br>Bunca şeye rağmen birlikteyiz.</p>
-    <button id="play" type="button">İzlemeye başla&nbsp; ▶</button>
+    <div class="kicker">Sadece Sevilay için 🔒</div>
+    <div class="lock">💌</div>
+    <h1>Bebeğim, sana bir zarf var.</h1>
+    <p>İçinde koca bir yıl saklı…<br>Açmaya hazır mısın?</p>
+    <button id="play" type="button">Zarfı aç&nbsp; 💌</button>
     <small>Sesini aç, şarkımız da çalacak 🎶<br>Durdurmak için ekrana dokun.</small>
     <a href="./">← Ana sayfa</a>
   </div>
@@ -132,6 +158,31 @@ html,body{margin:0;height:100%;background:#12101e;overflow:hidden;font-family:va
    E = Eren, S = Sevilay
    ========================================================= */
 const STORY = [
+ {type:"envelope"},
+
+ {type:"letter", lines:[
+  "<span class=\"hi\">Bebeğim,</span>",
+  "Bu zamana kadar seni kırdığım, üzdüğüm her şey için <b>özür dilerim.</b>",
+  "Bu hayatı <b>birlikte</b> yaşayacağız. Eşim <b>sen</b> olacaksın.",
+  "Bizim hayatımız, bizim kararlarımız… iyisiyle, kötüsüyle."]},
+
+ {type:"letter", lines:[
+  "Fark ettin mi bebeğim?",
+  "Biz birbirimizle hiç kavga etmedik. Hep <b>aile yüzünden</b> tartıştık…",
+  "ama üzülen hep <b>biz</b> olduk.",
+  "Beni ne kadar sevdiğini biliyorum. Sen de benim seni ne kadar sevdiğimi biliyorsun.",
+  "O yüzden bu yükleri artık <b>birbirimize yüklemeyelim.</b>"]},
+
+ {type:"letter", lines:[
+  "İkimiz de birbirimizi üzmek istemiyoruz, biliyorum.",
+  "Her şey çok güzel olacak, merak etme.",
+  "Ailemiz, geleceğimiz… <b>küçük ama sıcak bir yuvamız.</b>",
+  "Belki her zaman iyi olmayacağız…",
+  "<span class=\"vow\">ama hep birlikte olacağız.</span>",
+  "<span class=\"sig\">Eren</span>"]},
+
+ {type:"chapter", dur:6.8, kicker:"Bir yıl", title:"O zaman gel,<br><em>bir bakalım…</em>", sub:"Bakalım ki 2. yılımızda birbirimize aynı kırgınlıkları yaşatmayalım."},
+
  {type:"chapter", kicker:"Bölüm 1", title:"Bir <em>Merhaba</em>", sub:"Bebeğim, her şey tek bir mesajla başladı…"},
 
  {type:"chat", date:"9 Aralık 2025", label:"Her şeyin başladığı akşam", msgs:[
@@ -300,10 +351,15 @@ function readTime(t){ t=plain(t); return clamp(1.0 + t.length*0.034, 1.5, 13); }
 let T=0;
 for(const sc of STORY){
   sc.start=T;
-  if(sc.type==="chapter"){ sc.dur=4.2; }
+  if(sc.type==="chapter"){ sc.dur=sc.dur||4.2; }
   else if(sc.type==="stats"){ sc.dur=10.5; }
   else if(sc.type==="final"){ sc.dur=17; }
   else if(sc.type==="promise"){ sc.dur=19; }
+  else if(sc.type==="envelope"){ sc.dur=6.4; }
+  else if(sc.type==="letter"){
+    let t=0.7; sc.at=sc.lines.map(l=>{ const a=t; t+=clamp(1.2+l.replace(/<[^>]+>/g,"").length*0.055,1.6,5.2); return a; });
+    sc.dur=t+2.2+FADE;
+  }
   else {
     let t=0.9;
     sc.sched=sc.msgs.map(([w,tm,tx],i)=>{
@@ -383,6 +439,15 @@ function build(i){
       STATS.map(s=>`<div class="row${s.big?" big":""}"><span class="n">0</span><span class="l">${s.l}</span></div>`).join("")+
       `<div class="foot">…ve her “özür dilerim”den sonra<br>yine bir “seni seviyorum” geldi bebeğim.</div>`;
     ctx.head=[el.children[0],el.children[1]]; ctx.rows=[...el.querySelectorAll(".row")]; ctx.foot=el.querySelector(".foot");
+  } else if(sc.type==="envelope"){
+    el.innerHTML=`<p class="tease">Bebeğim, sana bir şey yazdım…</p>
+      <div class="env"><div class="paper-in"><span>♥</span></div><div class="back"></div><div class="flap"></div>
+      <div class="front"><span class="to">Sevilay'a</span></div><div class="seal">♥</div></div>`;
+    ctx.tease=el.querySelector(".tease"); ctx.env=el.querySelector(".env"); ctx.flap=el.querySelector(".flap");
+    ctx.seal=el.querySelector(".seal"); ctx.pin=el.querySelector(".paper-in");
+  } else if(sc.type==="letter"){
+    el.innerHTML=`<div class="sheet">${sc.lines.map(l=>`<p>${l}</p>`).join("")}</div>`;
+    ctx.sheet=el.querySelector(".sheet"); ctx.parts=[...el.querySelectorAll(".sheet p")];
   } else if(sc.type==="promise"){
     el.innerHTML=`<div class="kicker">Sana bir sözüm var</div>
       <p class="hi">Bebeğim,</p>
@@ -416,7 +481,7 @@ function render(t){
   const isChat=sc.type==="chat";
   $("#bg-chat").style.opacity = isChat ? 1 : 0;
   document.body.style.background = isChat ? "#0b141a" : "#12101e";
-  drawHearts(t, isChat ? 0.12 : (sc.type==="final"||sc.type==="promise" ? 1 : 0.7));
+  drawHearts(t, isChat ? 0.12 : (sc.type==="final"||sc.type==="promise" ? 1 : (sc.type==="letter" ? 0.35 : 0.7)));
 
   if(sc.type==="chapter"){
     ctx.parts.forEach((p,k)=>show(p,eo(clamp((lt-0.3-k*0.45)/0.9)),22));
@@ -459,6 +524,27 @@ function render(t){
       r.firstChild.textContent=fmt(STATS[k].n*eio(clamp((lt-st)/2.2)));
     });
     show(ctx.foot,eo(clamp((lt-6.4)/1.1)),18);
+  }
+  else if(sc.type==="envelope"){
+    show(ctx.tease,eo(clamp((lt-0.2)/1))*(1-clamp((lt-4.2)/0.8)),14);
+    const rise=eo(clamp((lt-0.1)/1.1));
+    const pulse=lt<2.3 ? 1+0.06*Math.sin(lt*6)*Math.sin(lt*6) : 1;
+    const pop=clamp((lt-2.3)/0.5);
+    ctx.seal.style.transform=`translate(-50%,-50%) scale(${(pulse*(1+pop*0.9)).toFixed(3)})`;
+    ctx.seal.style.opacity=(1-pop).toFixed(3);
+    const fl=eio(clamp((lt-2.7)/0.9));
+    ctx.flap.style.transform=`rotateX(${(fl*178).toFixed(2)}deg)`;
+    ctx.flap.style.zIndex = fl>0.5 ? 0 : 4;
+    const up=eio(clamp((lt-3.6)/1.3));
+    ctx.pin.style.transform=`translateY(${(-up*170).toFixed(2)}px)`;
+    const zoom=eio(clamp((lt-4.9)/1.0));
+    ctx.env.style.transform=`translate(-50%,-50%) translateY(${((1-rise)*60+zoom*90).toFixed(2)}px) scale(${(1+zoom*0.35).toFixed(3)})`;
+    ctx.env.style.opacity=(rise*(1-zoom)).toFixed(3);
+  }
+  else if(sc.type==="letter"){
+    ctx.sheet.style.opacity=eo(clamp(lt/0.6)).toFixed(3);
+    ctx.sheet.style.transform=`translate(-50%,-50%) translateY(${((1-eo(clamp(lt/0.8)))*30).toFixed(2)}px)`;
+    ctx.parts.forEach((p,k)=>{ const q=eo(clamp((lt-sc.at[k])/1.1)); show(p,q,12); p.style.filter=`blur(${((1-q)*5).toFixed(2)}px)`; });
   }
   else if(sc.type==="promise"){
     const at=[0.4,1.2,2.9,5.3,8.2,11.6,13.6];
