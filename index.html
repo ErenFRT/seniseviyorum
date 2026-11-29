@@ -5,89 +5,67 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#12101e">
 <meta name="robots" content="noindex, nofollow">
-<meta property="og:title" content="Sana küçük bir sürprizim var ♥">
-<meta property="og:description" content="Eren bu sayfayı sana özel hazırladı. Başka kimseye atma 🤫">
-<title>Sana küçük bir sürprizim var ♥</title>
+<meta property="og:title" content="Bebeğim, sana söylemek istediğim bir şey var ♥">
+<meta property="og:description" content="Eren bu sayfayı sadece senin için hazırladı. Birkaç dakikanı ayırır mısın?">
+<title>Bebeğim, sana söylemek istediğim bir şey var ♥</title>
 <style>
 *{box-sizing:border-box}
-:root{color-scheme:dark;--ink:#f7efff;--muted:#c5b9d6;--rose:#ffa0bb;--green:#9de5c5;--line:#ffffff20}
-html{min-height:100%;scroll-behavior:auto}
-body{margin:0;min-height:100vh;min-height:100svh;background:radial-gradient(ellipse at 50% 8%,#392441 0,transparent 56%),#12101e;color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow-wrap:break-word}
+:root{color-scheme:dark;--ink:#f7efff;--muted:#c5b9d6;--rose:#ffa0bb;--gold:#f3c969;--line:#ffffff20}
+html{min-height:100%}
+body{margin:0;min-height:100vh;min-height:100svh;background:radial-gradient(ellipse at 50% 8%,#2f2340 0,transparent 56%),#12101e;color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow-wrap:break-word}
 button,a{-webkit-tap-highlight-color:transparent}
 button{font:inherit;cursor:pointer}
 button:focus-visible,a:focus-visible{outline:3px solid #f5bf91;outline-offset:5px}
 [hidden]{display:none!important}
-.shell{position:relative;z-index:1;width:min(100%,520px);min-height:100vh;min-height:100svh;margin:auto;display:flex;flex-direction:column;justify-content:center;padding: max(24px,env(safe-area-inset-top)) 20px max(28px,env(safe-area-inset-bottom))}
-.stage{width:100%;text-align:center;animation:enter .45s ease-out}
+.shell{position:relative;z-index:1;width:min(100%,520px);min-height:100vh;min-height:100svh;margin:auto;display:flex;flex-direction:column;justify-content:center;padding:max(24px,env(safe-area-inset-top)) 20px max(28px,env(safe-area-inset-bottom))}
+.stage{width:100%;text-align:center;animation:enter .5s ease-out}
 @keyframes enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.card{background:linear-gradient(145deg,#ffffff0b,#ffffff04);border:1px solid var(--line);border-radius:28px;padding:clamp(19px,5vw,32px);box-shadow:0 22px 65px #0004}
+.card{background:linear-gradient(145deg,#ffffff0b,#ffffff04);border:1px solid var(--line);border-radius:28px;padding:clamp(20px,5vw,32px);box-shadow:0 22px 65px #0004}
 .kicker{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:750;color:var(--rose);line-height:1.6}
-.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
 h1,h2,p{margin:0}
-h1{font-size:clamp(26px,7.4vw,36px);line-height:1.13;letter-spacing:-.035em;margin:16px 0}
-.lead{color:var(--muted);font-size:16px;line-height:1.65}
+h1{font-size:clamp(26px,7.4vw,36px);line-height:1.15;letter-spacing:-.03em;margin:16px 0}
+.lead{color:var(--muted);font-size:16px;line-height:1.7}
 .tiny{font-size:13px;line-height:1.55;color:var(--muted);margin-top:18px}
 .primary,.secondary{display:block;width:100%;border-radius:16px;min-height:52px;padding:14px 12px;text-decoration:none;font-weight:700;font-size:16px;text-align:center}
 .primary{border:0;background:linear-gradient(135deg,#ffb3c8,#f17ba4);color:#39132a;box-shadow:0 9px 30px #ed719b35;margin-top:24px}
 .secondary{background:transparent;border:1px solid var(--line);color:inherit;margin-top:12px}
-.mark{width:80px;height:80px;margin:0 auto 22px;display:grid;place-items:center;border-radius:25px;background:radial-gradient(circle at 35% 25%,#ffb2ca35,#ffffff05);border:1px solid #ffb3c83b;color:var(--rose);font-size:38px;box-shadow:0 0 44px #f17ba422}
 .steps{display:flex;justify-content:center;gap:6px;margin-bottom:22px}
 .steps i{display:block;width:24px;height:3px;border-radius:8px;background:#ffffff22}
 .steps i.active{background:var(--rose)}
-.finger{position:relative;display:grid;place-items:center;margin:25px auto 14px;width:150px;height:150px;border-radius:50%;border:1px solid #ffb3c84d;background:radial-gradient(circle,#39243e,#1a1427 75%);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;padding:0;color:var(--rose)}
-.finger .print{width:68px;height:68px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
-.finger .ring{position:absolute;inset:-5px;width:160px;height:160px;overflow:visible;pointer-events:none}
-.ring circle{fill:none;stroke:var(--green);stroke-width:3;stroke-linecap:round;stroke-dasharray:452.4;stroke-dashoffset:452.4;transform:rotate(-90deg);transform-origin:center}
-.finger.hold{color:var(--green);box-shadow:0 0 36px #9de5c529}
-#hint{min-height:44px;font-size:14px;color:var(--green);line-height:1.5}
-.log{height:166px;overflow:auto;text-align:left;border:1px solid var(--line);border-radius:15px;background:#100d1a;padding:13px;margin:22px 0;font-size:12px;line-height:1.65;color:#d7cbe8}
-.log div+div{margin-top:6px}
-.ok{color:var(--green)}.warn{color:#ffd49c}
-.meter-label{display:flex;gap:10px;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:9px}
-.meter{height:11px;border-radius:12px;background:#ffffff13;overflow:hidden}
-.meter i{display:block;width:0;height:100%;border-radius:12px;background:linear-gradient(90deg,#bc90fc,#ff8db1);transition:width .2s linear}
-.pct{font-size:clamp(44px,13vw,66px);font-weight:800;line-height:1.2;margin:13px 0 4px;color:var(--rose);font-variant-numeric:tabular-nums}
-#overflow .mark{font-size:42px}
-#overflow .code{font-size:11px;color:var(--green);line-height:1.7;overflow-wrap:anywhere;margin:15px 0}
+.moon{width:84px;height:84px;margin:0 auto 22px;border-radius:50%;background:radial-gradient(circle at 62% 38%,#12101e 0 34%,transparent 35%),radial-gradient(circle,#ffe3b0,#f3c969);box-shadow:0 0 50px #f3c96933}
+/* Kırık kalp */
+.heart-btn{position:relative;display:block;margin:22px auto 6px;width:220px;height:200px;border:0;background:none;padding:0;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.heart-btn svg{width:100%;height:100%;overflow:visible}
+.half{fill:url(#hg);transition:filter .4s}
+#crack{fill:none;stroke:var(--gold);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px #f3c969aa)}
+.heart-btn.done .half{filter:drop-shadow(0 0 22px #ff8db166)}
+.heart-btn.done{animation:beat 1.3s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.07)}30%{transform:scale(1)}45%{transform:scale(1.05)}}
+#hint{min-height:48px;font-size:15px;color:var(--gold);line-height:1.5;margin-top:6px}
+.kintsugi{display:none;margin-top:6px}
+.kintsugi.in{display:block;animation:enter .7s ease-out}
+.kintsugi .lead{font-size:15px}
+/* Mektup */
 body.romance{color-scheme:light;--ink:#55283d;--muted:#795164;--line:#9a53652e;--rose:#9f3155;background:radial-gradient(ellipse at 50% 0,#f5c4ce 0,transparent 65%),#f7e3e4;color:var(--ink)}
 body.romance .shell{justify-content:flex-start;padding-top:max(30px,env(safe-area-inset-top))}
 .paper{position:relative;text-align:left;background:#fff9f4;border:1px solid #dca4ad;border-radius:25px;padding:clamp(21px,5.5vw,35px);box-shadow:0 18px 55px #8f3b5420}
 .paper:before{content:"";position:absolute;inset:7px;border:1px solid #dbaab34f;border-radius:19px;pointer-events:none}
 .paper-head{text-align:center;border-bottom:1px solid #dfb5ba;padding-bottom:22px;margin-bottom:24px}
-.seal{display:grid;place-items:center;margin:0 auto 13px;width:58px;height:58px;border-radius:50%;background:#a73a5b;color:#fff0e6;font-size:29px;box-shadow:0 5px 12px #9e375444}
-.paper h1{font:italic 700 clamp(33px,9vw,49px)/1.13 Georgia,"Times New Roman",serif;letter-spacing:-.045em;color:#8e2e4c}
+.seal{display:grid;place-items:center;margin:0 auto 13px;width:58px;height:58px;border-radius:50%;background:#a73a5b;color:#fff0e6;font-size:29px;box-shadow:0 5px 12px #9e375444;cursor:pointer;-webkit-user-select:none;user-select:none;transition:transform .15s}
+.seal:active{transform:scale(.92)}
+.seal.pulse{animation:sealp 2.4s ease-in-out infinite}
+@keyframes sealp{0%,100%{box-shadow:0 5px 12px #9e375444}50%{box-shadow:0 0 0 9px #a73a5b1f,0 5px 12px #9e375444}}
+.paper h1{font:italic 700 clamp(33px,9vw,49px)/1.13 Georgia,"Times New Roman",serif;letter-spacing:-.04em;color:#8e2e4c}
 .paper p{font:400 clamp(17px,4.5vw,19px)/1.85 Georgia,"Times New Roman",serif;margin:0 0 21px;color:#553245}
-.paper p:last-child{margin-bottom:0}
-.paper .aside{font-style:italic;color:#904662;text-align:center;margin-top:4px}
-.ornament{display:flex;align-items:center;justify-content:center;gap:11px;color:#a73a5b;font-size:15px;margin:23px 0}
-.ornament:before,.ornament:after{content:"";width:42px;height:1px;background:#dca6af}
-.paper .promise{font-size:clamp(20px,5.5vw,25px);line-height:1.6;text-align:center;color:#8e2e4c;font-style:italic}
+.paper .aside{font-style:italic;color:#904662;text-align:center}
+.ornament{display:flex;align-items:center;justify-content:center;gap:11px;color:#b8892b;font-size:15px;margin:23px 0}
+.ornament:before,.ornament:after{content:"";width:42px;height:1px;background:#e0c48a}
+.paper .promise{font-size:clamp(20px,5.5vw,24px);line-height:1.6;text-align:center;color:#8e2e4c;font-style:italic}
 .signature{text-align:right;margin-top:26px;color:#8e2e4c;font:italic 25px/1.3 Georgia,serif}
 .signature span{display:block;font:600 11px/1.6 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.12em;margin-bottom:5px;color:#795164}
-.paper .last{font-size:15px;line-height:1.6;margin-top:24px;color:#795164;text-align:center}
-#letter .primary{background:#963757;color:#fff9f4;box-shadow:0 8px 24px #9b36572b}
-#letter .secondary{color:#795164}
-.private{margin:18px 0 0;font-size:13px;line-height:1.55;color:var(--rose);background:#ffa0bb12;border:1px dashed #ffa0bb55;border-radius:14px;padding:11px 13px}
-.footer{font-size:12px;color:#795164;margin:22px 0 0;text-align:center}
-.hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0;display:none}
-.romance .hearts{display:block}
-.hearts span{position:absolute;bottom:-30px;left:var(--x);color:#a83d62;opacity:0;font-size:var(--size);animation:float 16s linear var(--delay) infinite}
-@keyframes float{0%{transform:translateY(0) rotate(-12deg);opacity:0}12%{opacity:.15}85%{opacity:.12}100%{transform:translateY(-115vh) rotate(18deg);opacity:0}}
-#crash{position:fixed;inset:0;z-index:50;background:#0067c0;color:#fff;padding:max(14vh,env(safe-area-inset-top)) 9vw 0;text-align:left;font-family:"Segoe UI",system-ui,sans-serif}
-#crash .face{font-size:96px;line-height:1;margin-bottom:26px;font-weight:300}
-#crash h2{font-size:clamp(19px,5.6vw,26px);font-weight:400;line-height:1.4;margin:0 0 22px}
-#crash .small{font-size:13px;line-height:1.75;opacity:.85}
-.glitch{position:fixed;inset:0;z-index:60;pointer-events:none;background:repeating-linear-gradient(0deg,#ff4f8b26 0 3px,transparent 3px 7px);mix-blend-mode:screen;animation:gl .09s steps(2) infinite}
-@keyframes gl{0%{transform:translateX(-6px)}100%{transform:translateX(6px)}}
-.shake{animation:shake .12s infinite}
-@keyframes shake{0%{transform:translate(0,0)}25%{transform:translate(-4px,2px)}50%{transform:translate(3px,-3px)}75%{transform:translate(-2px,-2px)}100%{transform:translate(2px,3px)}}
-.pct.over{color:#ff6b8a;animation:pulse .4s infinite alternate}
-@keyframes pulse{to{transform:scale(1.08)}}
-.paper .reveal{opacity:0;filter:blur(6px);transform:translateY(14px);transition:opacity 1.6s ease,filter 1.6s ease,transform 1.6s ease}
-.paper .reveal.in{opacity:1;filter:none;transform:none}
-.later{opacity:0;pointer-events:none;transition:opacity 1.2s ease}
-.later.in{opacity:1;pointer-events:auto}
-#tapHint{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);font-size:12px;color:#795164;background:#fff9f4e6;border:1px solid #dca4ad;border-radius:999px;padding:7px 14px;z-index:5;transition:opacity .6s}
+.promises{list-style:none;padding:0;margin:4px 0 24px;display:grid;gap:10px}
+.promises li{font:400 16.5px/1.6 Georgia,serif;color:#553245;background:#fbeee9;border:1px solid #ecc9cd;border-radius:14px;padding:11px 14px 11px 44px;position:relative}
+.promises li:before{content:"♥";position:absolute;left:16px;top:11px;color:#b8892b}
 .counters{margin-top:28px;border-top:1px solid #dfb5ba;padding-top:24px;display:grid;gap:12px}
 .cnt{background:#fbeee9;border:1px solid #ecc9cd;border-radius:16px;padding:13px 15px;text-align:center}
 .cnt b{display:block;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9f3155;margin-bottom:4px}
@@ -95,35 +73,46 @@ body.romance .shell{justify-content:flex-start;padding-top:max(30px,env(safe-are
 .cnt .sub{font:500 12.5px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;color:#795164;margin-top:3px;font-variant-numeric:tabular-nums}
 .cnt.wed{background:#a73a5b;border-color:#a73a5b}
 .cnt.wed b,.cnt.wed .big,.cnt.wed .sub{color:#fff3ec}
-.seal{cursor:pointer;-webkit-user-select:none;user-select:none;transition:transform .15s}
-.seal:active{transform:scale(.92)}
-.seal.pulse{animation:sealp 2.4s ease-in-out infinite}
-@keyframes sealp{0%,100%{box-shadow:0 5px 12px #9e375444}50%{box-shadow:0 0 0 9px #a73a5b1f,0 5px 12px #9e375444}}
-#secret{position:fixed;inset:0;z-index:70;background:#3a102466;backdrop-filter:blur(5px);display:grid;place-items:center;padding:22px}
-#secret .box{width:min(100%,420px);background:#fff9f4;border:1px solid #dca4ad;border-radius:24px;padding:28px 24px;text-align:center;box-shadow:0 24px 60px #3a102455;animation:enter .5s ease-out}
-#secret h2{font:italic 700 28px/1.2 Georgia,serif;color:#8e2e4c;margin:10px 0 14px}
-#secret p{font:400 17px/1.8 Georgia,serif;color:#553245;margin:0 0 14px}
-#secret .primary{margin-top:10px;background:#963757;color:#fff9f4;border:0}
-#music{position:fixed;top:max(12px,env(safe-area-inset-top));right:12px;z-index:40;width:44px;height:44px;border-radius:50%;border:1px solid #ffffff30;background:#ffffff14;color:#ffa0bb;font-size:19px;backdrop-filter:blur(6px)}
-.romance #music{background:#fff9f4cc;border-color:#dca4ad;color:#9f3155}
-#music.off{opacity:.55;text-decoration:line-through}
-#yt{position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:.01;pointer-events:none;z-index:-1}
 .polaroid{margin:30px auto 6px;width:min(100%,330px);background:#fff;padding:12px 12px 16px;border-radius:6px;box-shadow:0 14px 34px #5a1a3330,0 2px 6px #5a1a331a;transform:rotate(-2.2deg)}
 .polaroid img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:2px;background:#f3e4e6}
 .polaroid figcaption{font:italic 600 19px/1.4 Georgia,serif;color:#8e2e4c;text-align:center;margin-top:12px}
 .polaroid figcaption small{display:block;font:500 12px/1.5 system-ui,sans-serif;color:#795164;margin-top:4px;font-style:normal}
+.paper .reveal{opacity:0;filter:blur(6px);transform:translateY(14px);transition:opacity 1.6s ease,filter 1.6s ease,transform 1.6s ease}
+.paper .reveal.in{opacity:1;filter:none;transform:none}
 .paper .reveal.polaroid.in{transform:rotate(-2.2deg)}
-.q-count{font-size:12px;color:var(--muted);margin-top:4px}
-.q-text{font-size:clamp(21px,6vw,26px);line-height:1.3;margin:14px 0 20px;font-weight:700}
-.opts{display:grid;gap:10px}
-.opt{width:100%;min-height:52px;border-radius:15px;border:1px solid var(--line);background:#ffffff0a;color:var(--ink);font-size:16px;font-weight:600;padding:12px 14px;text-align:left;display:flex;align-items:center;gap:12px;transition:background .2s,border-color .2s}
-.opt span{flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:#ffffff14;font-size:13px;color:var(--rose)}
-.opt.good{background:#9de5c52a;border-color:var(--green)}
-.opt.good span{background:var(--green);color:#12101e}
-.opt.bad{background:#ff6b8a22;border-color:#ff6b8a;animation:nope .35s}
-@keyframes nope{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
-#q-msg{min-height:48px;margin-top:16px;font-size:15px;line-height:1.5;color:var(--rose)}
-#q-msg.ok{color:var(--green)}
+.later{opacity:0;pointer-events:none;transition:opacity 1.2s ease}
+.later.in{opacity:1;pointer-events:auto}
+#tapHint{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);font-size:12px;color:#795164;background:#fff9f4e6;border:1px solid #dca4ad;border-radius:999px;padding:7px 14px;z-index:5;white-space:nowrap}
+/* Affet sorusu */
+.ask{margin-top:22px;background:#fff9f4;border:1px solid #dca4ad;border-radius:25px;padding:26px 20px;text-align:center;box-shadow:0 18px 55px #8f3b5420}
+.ask h2{font:italic 700 clamp(26px,7.5vw,34px)/1.2 Georgia,serif;color:#8e2e4c;margin:8px 0 6px}
+.ask .lead{font-size:15px}
+.ask .primary{background:#963757;color:#fff9f4;box-shadow:0 8px 24px #9b36572b}
+.ask .secondary{color:#795164;border-color:#dca4ad}
+#ask-msg{min-height:24px;margin-top:14px;font:italic 17px/1.6 Georgia,serif;color:#8e2e4c}
+.coupons{display:grid;gap:12px;margin-top:18px;text-align:left}
+.coupon{display:flex;gap:14px;align-items:center;text-decoration:none;color:#553245;background:#fbeee9;border:2px dashed #d99aa9;border-radius:16px;padding:14px;transition:transform .15s}
+.coupon:active{transform:scale(.98)}
+.coupon .ic{flex:none;font-size:30px;width:44px;text-align:center}
+.coupon b{display:block;font:700 16px/1.35 Georgia,serif;color:#8e2e4c}
+.coupon small{display:block;font:500 12.5px/1.5 system-ui,sans-serif;color:#795164;margin-top:2px}
+.coupon .use{margin-left:auto;flex:none;font:700 11px/1 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:#a73a5b;border-radius:999px;padding:7px 10px}
+.footer{font-size:12px;color:#795164;margin:22px 0 0;text-align:center;line-height:1.6}
+.hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0;display:none}
+.romance .hearts{display:block}
+.hearts span{position:absolute;bottom:-30px;left:var(--x);color:#a83d62;opacity:0;font-size:var(--size);animation:float 16s linear var(--delay) infinite}
+@keyframes float{0%{transform:translateY(0) rotate(-12deg);opacity:0}12%{opacity:.15}85%{opacity:.12}100%{transform:translateY(-115vh) rotate(18deg);opacity:0}}
+.burst{position:fixed;z-index:80;pointer-events:none;font-size:var(--s);color:var(--c);animation:burst 1.8s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes burst{0%{transform:translate(-50%,-50%) scale(.3);opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1) rotate(var(--r));opacity:0}}
+#secret{position:fixed;inset:0;z-index:70;background:#3a102466;backdrop-filter:blur(5px);display:grid;place-items:center;padding:22px}
+#secret .box{width:min(100%,420px);background:#fff9f4;border:1px solid #dca4ad;border-radius:24px;padding:28px 24px;text-align:center;box-shadow:0 24px 60px #3a102455;animation:enter .5s ease-out}
+#secret h2{font:italic 700 28px/1.2 Georgia,serif;color:#8e2e4c;margin:10px 0 14px}
+#secret p{font:400 17px/1.8 Georgia,serif;color:#553245;margin:0 0 14px}
+#secret .primary{margin-top:10px;background:#963757;color:#fff9f4}
+#music{position:fixed;top:max(12px,env(safe-area-inset-top));right:12px;z-index:40;width:44px;height:44px;border-radius:50%;border:1px solid #ffffff30;background:#ffffff14;color:#ffa0bb;font-size:19px;backdrop-filter:blur(6px)}
+.romance #music{background:#fff9f4cc;border-color:#dca4ad;color:#9f3155}
+#music.off{opacity:.55;text-decoration:line-through}
+#yt{position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:.01;pointer-events:none;z-index:-1}
 @media(max-width:350px){.shell{padding-left:12px;padding-right:12px}.card{padding:18px}.paper{padding:20px}.kicker{letter-spacing:.1em}}
 @media(prefers-reduced-motion:reduce){.paper .reveal{opacity:1;filter:none;transform:none}.later{opacity:1;pointer-events:auto}*,*::before,*::after{animation:none!important;transition:none!important}.hearts{display:none!important}}
 </style>
@@ -133,122 +122,114 @@ body.romance .shell{justify-content:flex-start;padding-top:max(30px,env(safe-are
 <span style="--x:4%;--size:19px;--delay:-2s">♥</span><span style="--x:92%;--size:22px;--delay:-8s">♥</span><span style="--x:15%;--size:13px;--delay:-12s">♥</span><span style="--x:84%;--size:15px;--delay:-4s">♥</span><span style="--x:46%;--size:14px;--delay:-6s">♥</span><span style="--x:69%;--size:18px;--delay:-14s">♥</span>
 </div>
 <main class="shell">
+
 <section id="intro" class="stage" aria-labelledby="intro-title">
 <div class="steps" aria-hidden="true"><i class="active"></i><i></i><i></i></div>
 <div class="card">
-<div class="mark" aria-hidden="true">♡</div>
-<p class="kicker mono">Kalp Laboratuvarı · Özel görev</p>
-<h1 id="intro-title" tabindex="-1">Bebeğim, sana küçük bir sürprizim var.</h1>
-<p class="lead">Bir yazılımcının kalbinde neler saklı olabilir? Bugün bunu birlikte öğreneceğiz.</p>
-<button class="primary" id="start">Sürprizi başlat&nbsp; ♥</button>
-<p class="tiny">Birkaç dakikanı bana ayırır mısın? Bu sefer kodları değil, kalbimi okuyacaksın.</p>
-<p class="private">💌 Eren bu sayfayı <b>sana özel</b> hazırladı.<br>Başka kimseye atma, sadece senin 🤫</p>
+<div class="moon" aria-hidden="true"></div>
+<p class="kicker">Sadece Sevilay için</p>
+<h1 id="intro-title" tabindex="-1">Bebeğim, sana söylemek istediğim bir şey var.</h1>
+<p class="lead">Bu sefer sürpriz değil. Bu sefer kalbimden gelen bir özür var.</p>
+<button class="primary" id="start">Dinlemeye hazırım&nbsp; ♥</button>
+<p class="tiny">Birkaç dakikanı bana ayırır mısın? Sonra ne istersen, nasıl istersen.</p>
 </div>
 </section>
-<section id="scan" class="stage" hidden aria-labelledby="scan-title">
+
+<section id="mend" class="stage" hidden aria-labelledby="mend-title">
 <div class="steps" aria-hidden="true"><i class="active"></i><i class="active"></i><i></i></div>
 <div class="card">
-<p class="kicker mono">01 · Kalbe erişim</p>
-<h1 id="scan-title" tabindex="-1">Bir dokunuşun yeter.</h1>
-<p class="lead">Parmağını aşağıdaki daireye koy ve halkayı tamamlayana kadar bekle.</p>
-<button class="finger" id="finger" aria-label="Kalp taramasını başlatmak için basılı tut">
-<svg class="ring" viewBox="0 0 160 160" aria-hidden="true"><circle id="ring" cx="80" cy="80" r="72"/></svg>
-<svg class="print" viewBox="0 0 64 64" aria-hidden="true"><path d="M20 46c-2-5-3-10-3-14 0-8 7-15 15-15s15 7 15 15M26 50c-2-5-3-11-3-18 0-5 4-9 9-9s9 4 9 9c0 6 1 11 3 15M32 54c-2-6-3-14-3-22a3 3 0 0 1 6 0c0 8 2 14 5 19M14 38c-1-2-1-4-1-6 0-10 9-19 19-19 6 0 11 2 15 6"/></svg>
+<p class="kicker">Önce bunu onaralım</p>
+<h1 id="mend-title" tabindex="-1">Kalbini kırdım. Biliyorum.</h1>
+<p class="lead" id="mend-lead">Onarmak için senin bir dokunuşun lazım. Parmağını kalbin üstünde basılı tut.</p>
+<button class="heart-btn" id="heart" aria-label="Kırık kalbi onarmak için basılı tut">
+<svg viewBox="0 0 200 180" aria-hidden="true">
+<defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb3c8"/><stop offset="1" stop-color="#e2557f"/></linearGradient></defs>
+<g id="hl"><path class="half" d="M100 42C82 6 12 8 12 64c0 44 48 76 88 108l-8-30 14-30-16-26 14-24z"/></g>
+<g id="hr"><path class="half" d="M100 42c18-36 88-34 88 22 0 44-48 76-88 108l-8-30 14-30-16-26 14-24z"/></g>
+<path id="crack" d="M100 42l4 18-14 24 16 26-14 30 8 30"/>
+</svg>
 </button>
 <p id="hint" aria-live="polite">Dokunuşunu bekliyorum...</p>
+<div class="kintsugi" id="kintsugi">
+<p class="lead">Japonlar kırılan bir kâseyi atmazlar. Çatlaklarını altınla doldururlar ve kâse eskisinden daha değerli olur. Buna <b>kintsugi</b> derler.</p>
+<p class="tiny">Biz de öyleyiz bebeğim. Kırıldığımız yerden daha sağlam olacağız.</p>
+<button class="primary" id="open-letter">Mektubumu oku&nbsp; 💌</button>
+</div>
 </div>
 </section>
-<section id="quiz" class="stage" hidden aria-labelledby="quiz-title">
-<div class="steps" aria-hidden="true"><i class="active"></i><i class="active"></i><i></i></div>
-<div class="card">
-<p class="kicker mono">Kimlik doğrulama · Gerçekten Sevilay mısın?</p>
-<p class="q-count mono" id="q-count"></p>
-<h1 class="q-text" id="quiz-title" tabindex="-1"></h1>
-<div class="opts" id="opts"></div>
-<p id="q-msg" aria-live="polite"></p>
-</div>
-</section>
-<section id="analysis" class="stage" hidden aria-labelledby="analysis-title">
-<div class="steps" aria-hidden="true"><i class="active"></i><i class="active"></i><i class="active"></i></div>
-<div class="card">
-<p class="kicker mono">02 · Kalp analizi</p>
-<h1 id="analysis-title" tabindex="-1">Eren'in kalbine bağlanılıyor...</h1>
-<p class="lead">Sana olan sevgimin bir sınırı var mı bakalım.</p>
-<div class="log mono" id="log" aria-hidden="true"></div>
-<div class="meter-label mono"><span>Sevgi seviyesi</span><span id="cap">%100 kapasite</span></div>
-<div class="meter" aria-hidden="true"><i id="bar"></i></div>
-<div class="pct mono" id="pct" aria-hidden="true">0%</div>
-</div>
-</section>
-<section id="overflow" class="stage" hidden aria-labelledby="overflow-title">
-<div class="card">
-<div class="mark" aria-hidden="true">∞</div>
-<p class="kicker mono">03 · Beklenmeyen sonuç</p>
-<h1 id="overflow-title" tabindex="-1">Sistem pes etti. Kalbim etmedi.</h1>
-<p class="code mono">SEVGI_OVERFLOW<br>SONUÇ: ÖLÇÜLEMEYEN BİR SEVGİ</p>
-<p class="lead">Telefonun iyi, merak etme. :) Ama bazı şeyleri ne kodlara ne de sayılara sığdırabiliyorum.</p>
-<p class="tiny">O yüzden bu defa sana kalbimden geçenleri yazdım.</p>
-<button class="primary" id="open-letter">Mektubumu aç&nbsp; 💌</button>
-</div>
-</section>
+
 <section id="letter" class="stage" hidden aria-labelledby="letter-title">
 <article class="paper">
 <header class="paper-head">
 <div class="seal" id="seal" role="button" aria-label="Mühür">♥</div>
 <div class="kicker">Kalbimden kalbine</div>
 <h1 id="letter-title" tabindex="-1">Bebeğim Sevilay'ım,</h1>
-<div class="kicker">Sana söylemek istediğim her şey</div>
+<div class="kicker">Özür dilerim</div>
 </header>
-<p>İlk kez yan yana yürüdüğümüz günü düşündüğümde içimde hâlâ aynı güzel heyecan oluyor. O zamanlar önümde nasıl bir hayat olduğunu bilmiyordum. Ama şimdi geleceği düşündüğümde, hayalini kurduğum her şeyin en güzel yerinde sen varsın.</p>
-<p>Sen hayatıma girdiğinden beri, eskiden sıradan gelen şeylerin bile anlamı değişti. Gün içinde başıma gelen en küçük şeyi sana anlatmak istiyorum. Yorulduğumda sesini, mutlu olduğumda gülüşünü duymak istiyorum. Bazen de hiçbir şey konuşmadan sadece yanında olmak yetiyor.</p>
-<p>Seni yalnızca güzel günlerimde, yüzün güldüğünde ya da her şey yolundayken sevmiyorum. Kendini yorgun hissettiğinde, canın sıkıldığında, hiçbir şey anlatmak istemediğinde de yanında olmak istiyorum. Çünkü seninle yalnızca mutluluğu değil, hayatın kendisini paylaşmak istiyorum.</p>
-<div class="ornament" aria-hidden="true">♥</div>
-<p>Bir gün aynı evin kapısından girdiğimizi hayal ediyorum. Sabahları aynı çatı altında uyanmayı, akşamları birbirimize günümüzü anlatmayı, mutfakta çay demlenirken birlikte gülmeyi... Belki bunlar çok küçük şeyler. Ama benim en büyük hayallerim artık tam da bu küçük anlardan oluşuyor.</p>
-<p>Hayat her zaman kolay olmayabilir. Bazen yorulacağız, bazen birbirimizi anlamakta zorlanacağız. Sana kusursuz bir hayat vaat edemem. Ama seni dinlemekten, anlamaya çalışmaktan, hatalarımı düzeltmekten ve kurduğumuz yuvaya emek vermekten vazgeçmemek istiyorum.</p>
-<p>Yıllar geçip saçlarımız ağardığında, ellerin ilk günkü kadar genç olmadığında bile elini tutmak istiyorum. Bir gün geriye dönüp baktığımızda, en güzel anılarımızın yalnızca özel günler değil, birlikte geçirdiğimiz o sıradan günler olduğunu görmek istiyorum.</p>
-<div class="ornament" aria-hidden="true">♥</div>
-<p>Belki her zaman hissettiklerimi doğru kelimelerle anlatamıyorum. Bazen basit bir seni seviyorum deyip geçiyorum. Oysa o iki kelimenin içinde sana duyduğum özlem, birlikte kurduğumuz hayaller ve seninle yaşlanma isteğim var.</p>
-<p>İyi ki yollarımız kesişti. İyi ki seni tanıdım. İyi ki hayatımın en güzel yarınlarını seninle hayal edebiliyorum.</p>
-<p class="aside">Ve bu mektubu ne zaman yeniden okursan, bil ki kalbimde sana ait çok özel bir yer var.</p>
-<p class="promise">Seni bugün de, yarın da, yıllar sonra da aynı insanı yeniden tanır gibi merakla ve sevgiyle sevmek istiyorum.</p>
-<div class="signature"><span>Seni çok seven</span>Eren'in ♥</div>
-<div class="counters" id="counters">
+<p>Önce en önemli şeyi söyleyeyim: özür dilerim. Konuyu uzattım, susmam gereken yerde konuşmaya devam ettim ve kalbini kırdım. Seni üzen o dakikaları geri alabilmeyi çok isterdim.</p>
+<p>Sana dürüst olmak istiyorum. Söylediğin bir söz beni biraz incitti. Sanki sana olan ilgim sadece fiziksel bir şeymiş, aklım sadece ona çalışıyormuş gibi hissettim. Bunu sana kızmak için değil, kendimi anlatabilmek için söylüyorum.</p>
+<p>Çünkü gerçek bu değil bebeğim. Ben seni seni olduğun için seviyorum. Kalbim bambaşka şeylere çalışıyor:</p>
+<ul class="promises">
+<li>Sesini duyunca bütün yorgunluğumun bir anda geçmesine.</li>
+<li>Gülüşüne, bana bakışına, beni anlamaya çalışmana.</li>
+<li>Hiç konuşmadan sadece yan yana oturmanın bile bana yetmesine.</li>
+<li>Seninle bir ev, bir aile, aynı sofrada içilen çaylar hayal etmeye.</li>
+<li>Yaşlandığımızda bile elini tutmak istememe.</li>
+</ul>
+<p>Ama asıl hatam o an incinmem değildi. Hatam, bunu sana sakince anlatmak yerine konuyu uzatmam oldu. Oysa yapmam gereken tek şey sana sarılıp "bebeğim, sana olan sevgim bundan çok daha büyük" demekti.</p>
+<div class="ornament" aria-hidden="true">✦</div>
+<p>Bir an bile seni sevmekten vazgeçmedim. O tartışmanın ortasında bile aklımdaki tek şey, aramızın bozulmasından ne kadar korktuğumdu. Sen benim en güzel yanımsın, hayatımın ortağısın.</p>
+<p>Sana kusursuz olacağımı söyleyemem. Ama sana şunları söz verebilirim:</p>
+<ul class="promises">
+<li>İncindiğimde uzatmak yerine sakince ve sevgiyle söyleyeceğim.</li>
+<li>Haklı çıkmaya değil, seni anlamaya çalışacağım.</li>
+<li>Bir tartışmada ikimiz karşı karşıya değil, hep yan yana olacağız.</li>
+<li>Ve her tartışmadan sonra ilk sarılan ben olacağım.</li>
+</ul>
+<div class="ornament" aria-hidden="true">✦</div>
+<p class="promise">Seninle tartışmak bile sensiz bir hayattan daha güzel. Ama ben her seferinde seninle gülmeyi seçiyorum.</p>
+<div class="signature"><span>Seni çok seven ve özür dileyen</span>Eren'in ♥</div>
+<div class="counters">
 <div class="cnt"><b>Birlikteyiz · 9 Aralık 2025'ten beri</b><div class="big" id="c-together">—</div><div class="sub" id="c-together-s"></div></div>
 <div class="cnt"><b>Nişanlıyız · 20 Eylül 2026'dan beri</b><div class="big" id="c-engaged">—</div><div class="sub" id="c-engaged-s"></div></div>
 <div class="cnt wed"><b id="c-wed-t">Düğünümüze kalan · 9 Mayıs 2027</b><div class="big" id="c-wed">—</div><div class="sub" id="c-wed-s"></div></div>
 </div>
-<figure class="polaroid" id="photo">
+<figure class="polaroid">
 <img src="gelecek.jpg" alt="Sevilay ve Eren, kucaklarında bir kız ve bir erkek bebekle" width="900" height="1200" loading="lazy">
-<figcaption>Gelecekteki biz 🥹<small>Bir gün evimiz böyle gülüşlerle dolacak</small></figcaption>
+<figcaption>Bizim hikâyemiz böyle devam edecek 🥹<small>Küçük bir tartışma bu fotoğrafı değiştiremez</small></figcaption>
 </figure>
-<p class="last">Not: Bütün bu kodları yazdım ama en güzel cümleyi hiçbir algoritma bulamadı. Seni çok seviyorum, bebeğim.</p>
 </article>
-<a class="primary later" id="reply" href="https://wa.me/?text=Ben%20de%20seni%20çok%20seviyorum%20Eren%20%E2%9D%A4%EF%B8%8F">Eren'e bir kalp gönder&nbsp; ♥</a>
-<button class="secondary later" id="replay">En baştan tekrar yaşa</button>
-<p class="footer later" id="psst">Psst... mektubun başındaki ♥ mühre üç kez dokun 🤫</p>
-<p class="footer later">Biraz kod, çokça sevgi. ♥<br>Bu sayfa Eren tarafından sadece Sevilay için hazırlandı. Başkasına atmak yasak 😌</p>
-</section>
-<div id="crash" hidden>
-<div class="face">:(</div>
-<h2>Cihazınızda bir sorun oluştu ve yeniden başlatılması gerekiyor.</h2>
-<p class="small" id="crashTxt">%0 tamamlandı</p>
-<p class="small mono" style="margin-top:20px">Durdurma kodu: SEVGI_OVERFLOW_EREN_KALBI<br>Neden: Ölçülen sevgi cihazın kapasitesini aştı.</p>
+
+<div class="ask later" id="ask">
+<p class="kicker">Son bir soru</p>
+<h2>Beni affeder misin?</h2>
+<p class="lead">Acele etme. Cevabın ne olursa olsun buradayım.</p>
+<button class="primary" id="yes">Affettim ♥</button>
+<button class="secondary" id="wait">Biraz daha naz yapacağım 😌</button>
+<p id="ask-msg" aria-live="polite"></p>
+<div id="gift" hidden>
+<p class="kicker" style="margin-top:8px">Barışma kuponların 🎟️</p>
+<p class="lead" style="font-size:14px">Hepsi süresiz geçerli. Kullanmak için dokun, bana gelsin.</p>
+<div class="coupons" id="coupons"></div>
 </div>
-<div class="glitch" id="glitch" hidden></div>
-<p id="tapHint" hidden>Yavaş yavaş oku ♥ · hızlandırmak için dokun</p>
+</div>
+<p class="footer later">Psst... mektubun başındaki ♥ mühre üç kez dokun 🤫</p>
+<p class="footer later">Bu sayfa Eren tarafından sadece Sevilay için hazırlandı. ♥</p>
+</section>
+
 <div id="secret" hidden role="dialog" aria-modal="true" aria-labelledby="secret-title">
 <div class="box">
 <div class="seal" aria-hidden="true">🔐</div>
 <h2 id="secret-title">Gizli notu buldun!</h2>
-<p>Bunu ancak en meraklı ve en güzel kız bulabilirdi bebeğim 🙈</p>
-<p>9 Mayıs'ı iple çekiyorum. O gün sana bir kez "evet" diyeceğim, sonra da ömrümün her gününde seni yeniden seçeceğim.</p>
-<p>Bu küçük sır aramızda kalsın. ♥<br><i>— Eren</i></p>
-<button class="primary" id="secret-close">Kalbime sakladım ♥</button>
+<p>Tartıştığımız gün bile senin kızgın hâlin, başka herkesin gülen hâlinden daha güzeldi 🙈</p>
+<p>Ama bir daha seni o kadar üzmek istemiyorum. Sana söz.<br><i>— Eren</i></p>
+<button class="primary" id="secret-close">Tamam, sakladım ♥</button>
 </div>
 </div>
+<p id="tapHint" hidden>Yavaş yavaş oku ♥ · hızlandırmak için dokun</p>
 <button id="music" hidden aria-label="Müziği aç/kapat">♪</button>
 <div id="yt" aria-hidden="true"></div>
-<noscript><p>Bu sürprizi açmak için tarayıcında JavaScript'i etkinleştirmen gerekiyor.</p></noscript>
+<noscript><p>Bu sayfayı açmak için tarayıcında JavaScript'i etkinleştirmen gerekiyor.</p></noscript>
 </main>
 <script>
 (() => {
@@ -256,260 +237,172 @@ body.romance .shell{justify-content:flex-start;padding-top:max(30px,env(safe-are
   const $ = id => document.getElementById(id);
   const stages = [...document.querySelectorAll('.stage')];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let current = 'intro', generation = 0, frame = 0, holding = false, startTime = 0, activePointer = null;
-  const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const vibrate = p => { try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} };
+  let current = 'intro';
   function show(id) {
     current = id;
-    stages.forEach(stage => { stage.hidden = stage.id !== id; });
+    stages.forEach(s => { s.hidden = s.id !== id; });
     document.body.classList.toggle('romance', id === 'letter');
     document.querySelector('meta[name="theme-color"]').content = id === 'letter' ? '#f7e3e4' : '#12101e';
     window.scrollTo(0, 0);
-    $(id).querySelector('h1').focus({preventScroll:true});
+    $(id).querySelector('h1').focus({ preventScroll: true });
   }
-  const finger = $('finger'), ring = $('ring'), hint = $('hint'), holdTime = 1800, circumference = 452.4;
-  function resetHold() {
-    holding = false; cancelAnimationFrame(frame);
-    if (activePointer !== null && finger.hasPointerCapture(activePointer)) finger.releasePointerCapture(activePointer);
-    activePointer = null; finger.classList.remove('hold');
-    ring.style.strokeDashoffset = circumference;
-    hint.textContent = 'Dokunuşunu bekliyorum...';
+
+  // ---- Kırık kalbi onarma ----
+  const heart = $('heart'), hl = $('hl'), hr = $('hr'), crack = $('crack'), hint = $('hint');
+  const crackLen = crack.getTotalLength();
+  crack.style.strokeDasharray = crackLen;
+  let p = 0, holding = false, last = 0, raf = 0, mended = false, pointer = null;
+  const FILL = 2600, DECAY = 5200;
+  function draw() {
+    const gap = (1 - p);
+    hl.setAttribute('transform', `translate(${-16 * gap} ${4 * gap}) rotate(${-8 * gap} 100 172)`);
+    hr.setAttribute('transform', `translate(${16 * gap} ${4 * gap}) rotate(${8 * gap} 100 172)`);
+    crack.style.strokeDashoffset = crackLen * (1 - p);
+    crack.style.opacity = p > 0 ? 1 : 0;
   }
-  function beginAnalysis() {
-    if (current !== 'scan') return;
-    resetHold();
-    startQuiz();
-  }
-  function goAnalysis() {
-    show('analysis');
-    analyze(++generation);
-  }
-  // ---- Soru oyunu ----
-  const QUIZ = [
-    { q: 'İlk buluşmamız nerede oldu?', a: 'Torium AVM', w: ['Marmara Park', 'Akbatı AVM', 'Mall of İstanbul'] },
-    { q: 'Birbirimize ilk "seni seviyorum" nerede dedik?', a: 'Telefonda', w: ['Sahilde yürürken', 'Arabada', 'Bir kafede'] },
-    { q: 'Benim en sevdiğim yemek hangisi?', a: 'Sarma', w: ['Mantı', 'İskender', 'Lahmacun'] },
-    { q: 'Bana aldığın ilk hediye neydi?', a: 'Hoodie', w: ['Saat', 'Parfüm', 'Cüzdan'] },
-    { q: 'En sevdiğim renk hangisi?', a: 'Mavi', w: ['Siyah', 'Yeşil', 'Kırmızı'] },
-    { q: 'Peki en sevdiğim tatlı hangisi?', a: null, w: ['Baklava', 'Künefe', 'Sütlaç', 'Tiramisu'], trick: true }
-  ];
-  const wrongMsgs = ['Bilemedin 😏 Bir daha düşün...', 'Hmm, Eren\'e sorsak mı? 🤨', 'Yok yok, o değil 🙈', 'Bilemedin 😏 Kalbine sor!'];
-  let qi = 0, wrongCount = 0, qLocked = false;
-  const shuffle = arr => arr.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
-  function startQuiz() { qi = 0; wrongCount = 0; show('quiz'); renderQ(); }
-  function renderQ() {
-    const item = QUIZ[qi]; qLocked = false;
-    $('q-count').textContent = 'Soru ' + (qi + 1) + ' / ' + QUIZ.length;
-    $('quiz-title').textContent = item.q;
-    $('q-msg').textContent = ''; $('q-msg').className = '';
-    const box = $('opts'); box.replaceChildren();
-    shuffle(item.a ? [item.a, ...item.w] : [...item.w]).forEach((txt, i) => {
-      const b = document.createElement('button'); b.className = 'opt'; b.type = 'button';
-      const k = document.createElement('span'); k.textContent = 'ABCD'[i];
-      b.append(k, document.createTextNode(txt));
-      b.addEventListener('click', () => answer(b, txt === item.a));
-      box.append(b);
-    });
-  }
-  async function trickReveal() {
-    qLocked = true;
-    await sleep(700);
-    $('q-msg').className = 'ok';
-    $('q-msg').innerHTML = 'Bilemedin 😏<br><b style="font-size:24px;line-height:1.5">En sevdiğim tatlı SENSİN 🍯💖</b>';
-    vibrate([80, 60, 120]);
-    await sleep(3200);
-    if (current !== 'quiz') return;
-    $('q-msg').textContent = '✔ Kimlik doğrulandı: gerçekten Sevilay ♥';
-    await sleep(1600);
-    if (current === 'quiz') goAnalysis();
-  }
-  async function answer(btn, ok) {
-    if (qLocked || current !== 'quiz') return;
-    if (!ok) {
-      btn.classList.remove('bad'); void btn.offsetWidth; btn.classList.add('bad'); btn.disabled = true;
-      $('q-msg').textContent = wrongMsgs[wrongCount++ % wrongMsgs.length]; $('q-msg').className = '';
-      vibrate(120);
-      if (QUIZ[qi].trick && ![...document.querySelectorAll('.opt')].some(o => !o.disabled)) trickReveal();
-      return;
+  function loop(now) {
+    const dt = now - last; last = now;
+    p = holding ? Math.min(1, p + dt / FILL) : Math.max(0, p - dt / DECAY);
+    draw();
+    if (holding) {
+      const msg = p < .3 ? 'Kırdığım yeri görüyorum...' : p < .65 ? 'Çatlakları altınla dolduruyorum...' : 'Neredeyse... bırakma ♥';
+      if (hint.textContent !== msg) hint.textContent = msg;
+      if (p > .2 && Math.random() < .03) vibrate(15);
     }
-    qLocked = true; btn.classList.add('good'); vibrate(40);
-    $('q-msg').className = 'ok';
-    $('q-msg').textContent = 'Doğru! 💖';
-    await sleep(900);
-    if (current !== 'quiz') return;
-    qi++;
-    if (qi < QUIZ.length) renderQ(); else goAnalysis();
+    if (p >= 1) return done();
+    if (holding || p > 0) raf = requestAnimationFrame(loop);
   }
-  function tick(now) {
-    if (!holding || current !== 'scan') return;
-    const p = Math.min(1, (now-startTime)/holdTime);
-    ring.style.strokeDashoffset = circumference*(1-p);
-    const msg = p < .35 ? 'Kalbine bağlanılıyor...' : p < .75 ? 'Gülüşün eşleşti...' : 'Sevilay bulundu. ♥';
-    if (hint.textContent !== msg) hint.textContent = msg;
-    if (p === 1) { beginAnalysis(); return; }
-    frame = requestAnimationFrame(tick);
+  function done() {
+    if (mended) return; mended = true; holding = false;
+    p = 1; draw(); heart.classList.add('done'); vibrate([60, 50, 120]);
+    hint.textContent = 'Kırıldığı yerden daha güzel ♥';
+    $('mend-lead').textContent = 'Teşekkür ederim bebeğim.';
+    $('kintsugi').classList.add('in');
   }
-  finger.addEventListener('pointerdown', e => {
-    if (current !== 'scan' || holding || e.button !== 0 || !e.isPrimary) return;
-    e.preventDefault(); holding = true; activePointer = e.pointerId; startTime = performance.now();
-    finger.setPointerCapture(e.pointerId); finger.classList.add('hold'); frame = requestAnimationFrame(tick);
+  heart.addEventListener('pointerdown', e => {
+    if (mended || holding || !e.isPrimary || e.button !== 0) return;
+    e.preventDefault(); holding = true; pointer = e.pointerId;
+    heart.setPointerCapture(pointer); cancelAnimationFrame(raf);
+    last = performance.now(); raf = requestAnimationFrame(loop);
   });
-  function stopHold(e) {
-    if (!holding || e.pointerId !== activePointer) return;
-    resetHold(); hint.textContent = 'Sorun değil, tekrar deneyebilirsin. ♥';
+  function release(e) {
+    if (!holding || e.pointerId !== pointer) return;
+    holding = false; pointer = null;
+    if (!mended) hint.textContent = 'Sorun değil, acele yok. Tekrar dene ♥';
   }
-  ['pointerup','pointercancel','lostpointercapture'].forEach(type => finger.addEventListener(type, stopHold));
-  finger.addEventListener('contextmenu', e => e.preventDefault());
-  finger.addEventListener('click', e => { if (e.detail === 0) beginAnalysis(); });
-  // ---- Müzik (YouTube) ----
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(t => heart.addEventListener(t, release));
+  heart.addEventListener('contextmenu', e => e.preventDefault());
+  heart.addEventListener('click', e => { if (e.detail === 0) done(); });
+  draw();
+
+  // ---- Müzik ----
   const VIDEO_ID = 'r0W70R7hiS8';
-  let player = null, playerReady = false, musicOn = true, musicFailed = false;
+  let player = null, ready = false, musicOn = true, failed = false, wanted = false;
   window.onYouTubeIframeAPIReady = () => {
-    player = new YT.Player('yt', {
-      width: 2, height: 2, videoId: VIDEO_ID,
+    player = new YT.Player('yt', { width: 2, height: 2, videoId: VIDEO_ID,
       playerVars: { playsinline: 1, controls: 0, loop: 1, playlist: VIDEO_ID, rel: 0 },
-      events: {
-        onReady: () => { playerReady = true; if (musicWanted) playMusic(); },
-        onError: () => { musicFailed = true; $('music').hidden = true; }
-      }
-    });
+      events: { onReady: () => { ready = true; if (wanted) play(); }, onError: () => { failed = true; $('music').hidden = true; } } });
   };
   const tag = document.createElement('script'); tag.src = 'https://www.youtube.com/iframe_api'; document.head.append(tag);
-  let musicWanted = false;
-  function playMusic(vol) {
-    musicWanted = true;
-    if (!playerReady || musicFailed || !musicOn) return;
-    try { player.unMute(); player.setVolume(vol || 55); player.playVideo(); } catch (e) {}
-  }
-  function setVol(v) { try { playerReady && player.setVolume(v); } catch (e) {} }
+  function play(v) { wanted = true; if (!ready || failed || !musicOn) return; try { player.unMute(); player.setVolume(v || 45); player.playVideo(); } catch (e) {} }
+  function setVol(v) { try { ready && player.setVolume(v); } catch (e) {} }
   $('music').addEventListener('click', () => {
     musicOn = !musicOn; $('music').classList.toggle('off', !musicOn);
-    try { if (playerReady) { musicOn ? (player.unMute(), player.playVideo()) : player.pauseVideo(); } } catch (e) {}
+    try { if (ready) musicOn ? (player.unMute(), player.playVideo()) : player.pauseVideo(); } catch (e) {}
   });
-  $('start').addEventListener('click', () => { resetHold(); show('scan'); playMusic(55); if (!musicFailed) $('music').hidden = false; });
-  const logs = [
-    ["Kalp bağlantısı kuruldu.",'ok',18],
-    ["Gülüşünü düşünme: sürekli",'',39],
-    ["Sana sarılma isteği: yüksek",'',67],
-    ["Birlikte kurulacak yuva: en güzel hayal",'ok',100],
-    ["Sevgi kapasitesi aşıldı.",'warn',260],
-    ["Yeni sınır aranıyor... bulunamadı.",'warn',999]
-  ];
-  function addLine(message, cls) {
-    const row = document.createElement('div'); row.className = cls; row.textContent = '> '+message;
-    $('log').append(row); $('log').scrollTop = $('log').scrollHeight;
-  }
-  function progress(value) {
-    $('pct').textContent = value+'%';
-    $('bar').style.width = Math.min(value,100)+'%';
-    $('cap').textContent = value > 100 ? 'Kapasite aşıldı' : '%100 kapasite';
-  }
-  function vibrate(p) { try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} }
-  async function crash(token) {
-    document.body.classList.remove('shake'); $('glitch').hidden = true;
-    $('crash').hidden = false;
-    for (let v = 0; v <= 100; v += 5) { if (token !== generation) break; $('crashTxt').textContent = '%' + v + ' tamamlandı'; await sleep(v < 60 ? 140 : 70); }
-    await sleep(600);
-    $('crash').hidden = true;
-    $('pct').classList.remove('over');
-    finishAnalysis();
-  }
-  function finishAnalysis() {
-    if (current !== 'analysis') return;
-    generation++; show('overflow');
-  }
-  async function analyze(token) {
-    $('log').replaceChildren(); progress(0);
-    for (const [message,cls,value] of logs) {
-      if (token !== generation) return;
-      addLine(message,cls); progress(value);
-      await sleep(reduced.matches ? 220 : 850);
-    }
-    if (token !== generation) return;
-    $('pct').classList.add('over');
-    for (let v = 260; v <= 999; v += 37) { if (token !== generation) return; progress(v); await sleep(45); }
-    progress(999);
-    addLine('HATA: Sayı sistemi yetersiz!','warn');
-    vibrate([60,40,60,40,200]);
-    if (!reduced.matches) document.body.classList.add('shake');
-    await sleep(900);
-    $('pct').textContent = '∞'; addLine('HATA: SEVGI_OVERFLOW','warn');
-    await sleep(700);
-    if (!reduced.matches) $('glitch').hidden = false;
-    await sleep(700);
-    if (token !== generation) return;
-    await crash(token);
-  }
-  const revealEls = [...document.querySelectorAll('#letter .paper > p, #letter .paper > .ornament, #letter .signature, #letter .counters, #letter .polaroid')];
+  $('start').addEventListener('click', () => { show('mend'); play(45); if (!failed) $('music').hidden = false; });
+
+  // ---- Mektup ----
+  const revealEls = [...document.querySelectorAll('#letter .paper > p, #letter .paper > .ornament, #letter .promises, #letter .signature, #letter .counters, #letter .polaroid')];
   revealEls.forEach(el => el.classList.add('reveal'));
-  let revealIdx = 0, revealTimer = 0;
+  let ri = 0, rt = 0;
   function revealNext() {
-    clearTimeout(revealTimer);
+    clearTimeout(rt);
     if (current !== 'letter') return;
-    if (revealIdx >= revealEls.length) {
+    if (ri >= revealEls.length) {
       document.querySelectorAll('#letter .later').forEach(el => el.classList.add('in'));
-      $('seal').classList.add('pulse');
-      $('tapHint').hidden = true; return;
+      $('seal').classList.add('pulse'); $('tapHint').hidden = true;
+      return;
     }
-    const el = revealEls[revealIdx++];
-    el.classList.add('in');
+    const el = revealEls[ri++]; el.classList.add('in');
     const r = el.getBoundingClientRect();
     if (r.bottom > innerHeight - 60) window.scrollBy({ top: r.bottom - innerHeight + 110, behavior: 'smooth' });
-    const chars = el.textContent.length;
-    const wait = reduced.matches ? 150 : Math.max(1600, Math.min(chars * 45, 11000));
-    revealTimer = setTimeout(revealNext, wait);
+    const wait = reduced.matches ? 150 : Math.max(1600, Math.min(el.textContent.length * 45, 11000));
+    rt = setTimeout(revealNext, wait);
   }
-  function startLetter() {
-    show('letter'); setVol(85);
-    revealIdx = 0;
-    revealEls.forEach(el => el.classList.remove('in'));
-    document.querySelectorAll('#letter .later').forEach(el => el.classList.remove('in'));
-    $('tapHint').hidden = false;
-    revealTimer = setTimeout(revealNext, 1400);
-  }
+  $('open-letter').addEventListener('click', () => {
+    show('letter'); setVol(70); ri = 0; $('tapHint').hidden = false; rt = setTimeout(revealNext, 1400);
+  });
   document.addEventListener('click', e => {
-    if (current !== 'letter' || $('tapHint').hidden || e.target.closest('a,button')) return;
+    if (current !== 'letter' || $('tapHint').hidden || e.target.closest('a,button,.seal')) return;
     revealNext();
   });
-  $('open-letter').addEventListener('click', startLetter);
+
+  // ---- Affet sorusu ----
+  const waitMsgs = [
+    'Hakkın bebeğim 🙈 Ne kadar naz yaparsan yap, buradayım.',
+    'Tamam, biraz daha bekliyorum... ama özledim 🥺',
+    'Naz senin, sabır benden. Hazır olunca "Affettim"e bas ♥',
+    'Bu kadar naz yeter mi? Bence sarılmak zamanı 🤗'
+  ];
+  let wi = 0;
+  $('wait').addEventListener('click', () => { $('ask-msg').textContent = waitMsgs[wi++ % waitMsgs.length]; vibrate(30); });
+  const COUPONS = [
+    ['🤗', 'Sınırsız sarılma', 'Son kullanma tarihi yok'],
+    ['🍽️', 'Senin seçtiğin yerde akşam yemeği', 'Hesap benden, menüye karışmak yok'],
+    ['🎬', 'Film gecesi', 'Filmi sen seçiyorsun, söylenmek yok'],
+    ['🍫', 'Canının çektiği tatlı kapına', 'Ne istersen, ne zaman istersen'],
+    ['🫶', 'Bir sonraki tartışmada önce sarılma hakkı', 'Konuşmaya sarıldıktan sonra başlıyoruz']
+  ];
+  const wa = t => 'https://wa.me/?text=' + encodeURIComponent(t);
+  COUPONS.forEach(([ic, t, s]) => {
+    const a = document.createElement('a'); a.className = 'coupon'; a.target = '_blank'; a.rel = 'noopener';
+    a.href = wa('Eren, kuponumu kullanıyorum: ' + ic + ' ' + t + ' 😌');
+    a.innerHTML = `<span class="ic">${ic}</span><span><b>${t}</b><small>${s}</small></span><span class="use">Kullan</span>`;
+    $('coupons').append(a);
+  });
+  function burst(x, y) {
+    const colors = ['#e2557f', '#f3c969', '#ff8db1', '#a73a5b'];
+    for (let i = 0; i < 26; i++) {
+      const h = document.createElement('span'); h.className = 'burst'; h.textContent = i % 5 ? '♥' : '✦';
+      const a = Math.random() * Math.PI * 2, d = 90 + Math.random() * 170;
+      h.style.cssText = `left:${x}px;top:${y}px;--dx:${Math.cos(a) * d}px;--dy:${Math.sin(a) * d - 60}px;--r:${Math.random() * 90 - 45}deg;--s:${14 + Math.random() * 18}px;--c:${colors[i % 4]}`;
+      document.body.append(h); setTimeout(() => h.remove(), 1900);
+    }
+  }
+  $('yes').addEventListener('click', e => {
+    const r = e.currentTarget.getBoundingClientRect();
+    if (!reduced.matches) burst(r.left + r.width / 2, r.top + r.height / 2);
+    vibrate([80, 60, 160]);
+    $('wait').hidden = true; $('yes').hidden = true;
+    $('ask-msg').innerHTML = 'Teşekkür ederim bebeğim 🥹<br>Seni çok seviyorum. Gel buraya, sarılıyorum!';
+    $('gift').hidden = false;
+    setTimeout(() => $('gift').scrollIntoView({ behavior: 'smooth', block: 'start' }), 600);
+  });
 
   // ---- Sayaçlar ----
   const T = { together: new Date('2025-12-09T00:00:00+03:00'), engaged: new Date('2026-09-20T00:00:00+03:00'), wedding: new Date('2027-05-09T00:00:00+03:00') };
   const fmt = n => n.toLocaleString('tr-TR');
-  function parts(ms) {
-    const s = Math.floor(ms / 1000);
-    return { d: Math.floor(s / 86400), h: Math.floor(s % 86400 / 3600), m: Math.floor(s % 3600 / 60), s: s % 60 };
-  }
-  const line = p => `${fmt(p.d)} gün ${p.h} sa ${p.m} dk ${p.s} sn`;
-  function since(id, from, now) {
-    const p = parts(Math.max(0, now - from));
-    $(id).textContent = fmt(p.d) + ' gün'; $(id + '-s').textContent = line(p);
-  }
-  function tickCounters() {
+  const parts = ms => { const s = Math.floor(ms / 1000); return { d: Math.floor(s / 86400), h: Math.floor(s % 86400 / 3600), m: Math.floor(s % 3600 / 60), s: s % 60 }; };
+  const line = q => `${fmt(q.d)} gün ${q.h} sa ${q.m} dk ${q.s} sn`;
+  function set(id, ms) { const q = parts(Math.max(0, ms)); $(id).textContent = fmt(q.d) + ' gün'; $(id + '-s').textContent = line(q); }
+  function tick() {
     const now = Date.now();
-    since('c-together', T.together, now);
-    since('c-engaged', T.engaged, now);
-    if (now < T.wedding) {
-      const p = parts(T.wedding - now);
-      $('c-wed').textContent = fmt(p.d) + ' gün'; $('c-wed-s').textContent = line(p);
-    } else {
-      $('c-wed-t').textContent = 'Evliyiz 💍 · 9 Mayıs 2027\'den beri';
-      const p = parts(now - T.wedding);
-      $('c-wed').textContent = fmt(p.d) + ' gün'; $('c-wed-s').textContent = line(p);
-    }
+    set('c-together', now - T.together); set('c-engaged', now - T.engaged);
+    if (now < T.wedding) set('c-wed', T.wedding - now);
+    else { $('c-wed-t').textContent = 'Evliyiz 💍 · 9 Mayıs 2027\'den beri'; set('c-wed', now - T.wedding); }
   }
-  tickCounters(); setInterval(tickCounters, 1000);
+  tick(); setInterval(tick, 1000);
 
-  // ---- Gizli kalp: mühre 3 kez dokun ----
-  let taps = 0, tapTimer = 0;
+  // ---- Gizli not ----
+  let taps = 0, tt = 0;
   $('seal').addEventListener('click', e => {
-    e.stopPropagation();
-    taps++; clearTimeout(tapTimer); tapTimer = setTimeout(() => taps = 0, 1200);
-    vibrate(30);
-    if (taps >= 3) { taps = 0; $('secret').hidden = false; vibrate([80, 60, 120]); $('seal').classList.remove('pulse'); }
+    e.stopPropagation(); taps++; clearTimeout(tt); tt = setTimeout(() => taps = 0, 1200); vibrate(30);
+    if (taps >= 3) { taps = 0; $('secret').hidden = false; $('seal').classList.remove('pulse'); vibrate([80, 60, 120]); }
   });
   $('secret-close').addEventListener('click', () => { $('secret').hidden = true; });
-  $('replay').addEventListener('click',() => { generation++; clearTimeout(revealTimer); $('tapHint').hidden = true; resetHold(); show('intro'); });
-  $('reply').href = 'https://wa.me/?text='+encodeURIComponent('Ben de seni çok seviyorum Eren. ❤️');
 })();
 </script>
 </body>
