@@ -82,7 +82,10 @@ html,body{margin:0;height:100%;background:#12101e;overflow:hidden;font-family:va
 #pause{position:absolute;inset:0;z-index:35;display:none;align-items:center;justify-content:center;background:#0008;font-size:64px;color:#fff}
 #endbar{position:absolute;left:0;right:0;bottom:46px;z-index:36;display:none;justify-content:center;gap:12px}
 #endbar button,#endbar a{font:600 16px var(--sans);text-decoration:none;color:#fff;background:#ffffff1c;border:1px solid #ffffff33;border-radius:999px;padding:12px 20px;cursor:pointer}
-.rendering #overlay,.rendering #progress,.rendering #pause,.rendering #endbar{display:none!important}
+#music{position:absolute;bottom:14px;left:14px;z-index:38;width:42px;height:42px;border-radius:50%;border:1px solid #ffffff30;background:#00000040;color:var(--rose);font-size:19px;cursor:pointer;backdrop-filter:blur(6px)}
+#music.off{opacity:.5;text-decoration:line-through}
+#yt{position:absolute;left:0;bottom:0;width:2px;height:2px;opacity:.01;pointer-events:none;z-index:-1}
+.rendering #overlay,.rendering #progress,.rendering #pause,.rendering #endbar,.rendering #music{display:none!important}
 </style>
 </head>
 <body>
@@ -93,6 +96,8 @@ html,body{margin:0;height:100%;background:#12101e;overflow:hidden;font-family:va
   <div class="layer" id="hearts" aria-hidden="true"></div>
   <div class="layer" id="scene"></div>
   <div id="progress"></div>
+  <button id="music" type="button" hidden aria-label="Müziği aç/kapat">♪</button>
+  <div id="yt" aria-hidden="true"></div>
   <div id="pause">❚❚</div>
   <div id="endbar"><button id="replay" type="button">↺ Baştan izle</button><a href="./">♥ Ana sayfa</a></div>
   <div id="overlay">
@@ -100,7 +105,7 @@ html,body{margin:0;height:100%;background:#12101e;overflow:hidden;font-family:va
     <h1>Bir Yılımız</h1>
     <p>Bunca şeye rağmen birlikteyiz.</p>
     <button id="play" type="button">İzlemeye başla&nbsp; ▶</button>
-    <small>Durdurmak için ekrana dokun.<br>İstersen arkada en sevdiğimiz şarkıyı aç 🎶</small>
+    <small>Sesini aç, şarkımız da çalacak 🎶<br>Durdurmak için ekrana dokun.</small>
     <a href="./">← Ana sayfa</a>
   </div>
 </div>
@@ -370,6 +375,7 @@ function render(t){
   ctx.el.style.opacity=fade.toFixed(3);
   const isChat=sc.type==="chat";
   $("#bg-chat").style.opacity = isChat ? 1 : 0;
+  document.body.style.background = isChat ? "#0b141a" : "#12101e";
   drawHearts(t, isChat ? 0.12 : (sc.type==="final" ? 1 : 0.7));
 
   if(sc.type==="chapter"){
@@ -436,16 +442,37 @@ function loop(){
   if(t>=TOTAL){ playing=false; ended=true; $("#endbar").style.display="flex"; return; }
   raf=requestAnimationFrame(loop);
 }
-function play(){ if(playing) return; playing=true; ended=false; base=now(); $("#pause").style.display="none"; $("#endbar").style.display="none"; raf=requestAnimationFrame(loop); }
-function pause(){ if(!playing) return; offset+=now()-base; playing=false; cancelAnimationFrame(raf); $("#pause").style.display="flex"; }
-$("#play").addEventListener("click",e=>{ e.stopPropagation(); $("#overlay").style.display="none"; offset=0; play(); });
-$("#replay").addEventListener("click",e=>{ e.stopPropagation(); offset=0; cur=-1; play(); });
+function play(){ if(playing) return; playing=true; ended=false; base=now(); $("#pause").style.display="none"; $("#endbar").style.display="none"; raf=requestAnimationFrame(loop); music.play(); }
+function pause(){ if(!playing) return; offset+=now()-base; playing=false; cancelAnimationFrame(raf); $("#pause").style.display="flex"; music.pause(); }
+$("#play").addEventListener("click",e=>{ e.stopPropagation(); $("#overlay").style.display="none"; offset=0; play(); if(!music.failed) $("#music").hidden=false; });
+$("#replay").addEventListener("click",e=>{ e.stopPropagation(); offset=0; cur=-1; music.restart(); play(); });
 $("#stage").addEventListener("click",e=>{
   if(e.target.closest("#overlay,#endbar,a,button")) return;
   if(ended) return;
   playing ? pause() : play();
 });
 addEventListener("keydown",e=>{ if(e.code==="Space"){ e.preventDefault(); if($("#overlay").style.display!=="none") $("#play").click(); else if(!ended) (playing?pause():play()); }});
+
+/* ---------- müzik (YouTube) ---------- */
+const music=(()=>{
+  const VIDEO_ID="SjySEHC1M28";
+  const m={player:null,ready:false,on:true,failed:false,wanted:false};
+  if(new URLSearchParams(location.search).has("render")) { m.failed=true; m.play=m.pause=m.restart=()=>{}; return m; }
+  window.onYouTubeIframeAPIReady=()=>{
+    m.player=new YT.Player("yt",{width:2,height:2,videoId:VIDEO_ID,
+      playerVars:{playsinline:1,controls:0,loop:1,playlist:VIDEO_ID,rel:0},
+      events:{onReady:()=>{ m.ready=true; if(m.wanted) m.play(); }, onError:()=>{ m.failed=true; $("#music").hidden=true; }}});
+  };
+  const tag=document.createElement("script"); tag.src="https://www.youtube.com/iframe_api"; document.head.append(tag);
+  m.play=()=>{ m.wanted=true; if(!m.ready||m.failed||!m.on) return; try{ m.player.unMute(); m.player.setVolume(55); m.player.playVideo(); }catch(e){} };
+  m.pause=()=>{ m.wanted=false; try{ m.ready && m.player.pauseVideo(); }catch(e){} };
+  m.restart=()=>{ try{ m.ready && m.player.seekTo(0,true); }catch(e){} };
+  $("#music").addEventListener("click",e=>{
+    e.stopPropagation(); m.on=!m.on; $("#music").classList.toggle("off",!m.on);
+    if(m.on){ if(playing) m.play(); } else { try{ m.ready && m.player.pauseVideo(); }catch(e){} }
+  });
+  return m;
+})();
 
 /* ---------- video export hooks ---------- */
 window.__TOTAL=TOTAL;
